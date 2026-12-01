@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>04 도입 영상 · 모션 그래픽</title>
+<style>
+:root { --paper:#F3F5F0; --surface:#fff; --ink:#14211A; --muted:#56665C; --line:#D3DCD3; --accent:#F4C21B; --green:#1F5E46; --board:#183A2D; --board-ink:#E8EFE3; --board-dim:#8FB3A1; --danger:#B3402A;
+  --body:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; --mono:"Consolas","Malgun Gothic",monospace; --emoji:"Segoe UI Emoji","Apple Color Emoji",sans-serif; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); }
+body { position:relative; font-family:var(--body); color:var(--ink); word-break:keep-all;
+  background-image:linear-gradient(rgba(31,94,70,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,94,70,.07) 1px,transparent 1px); background-size:40px 40px; }
+.abs { position:absolute; }
+.scene { position:absolute; inset:0; opacity:0; }
+.tag { position:absolute; left:80px; top:56px; font:600 28px var(--mono); color:var(--muted); letter-spacing:.04em; }
+.tag b { color:var(--green); }
+.em { font-family:var(--emoji); }
+.hl { background:linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 94%, transparent 94%) no-repeat; background-size:0% 100%; }
+.cursor { display:inline-block; width:20px; height:44px; background:var(--accent); vertical-align:-8px; margin-left:4px; }
+#bar { position:absolute; left:0; bottom:0; height:10px; width:0; background:var(--green); }
+#bar2 { position:absolute; left:0; bottom:0; height:10px; width:100%; background:rgba(31,94,70,.12); }
+#fade { position:absolute; inset:0; background:var(--paper); opacity:0; pointer-events:none; }
+.cap { left:0; right:0; text-align:center; font-size:52px; font-weight:800; }
+.cap span { background:linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 94%, transparent 94%); padding:0 .1em; }
+
+/* S1 */
+#s1 .center { position:absolute; left:0; right:0; top:320px; text-align:center; }
+#s1 h1 { font-size:200px; font-weight:900; line-height:1.1; letter-spacing:-.02em; white-space:nowrap; }
+#s1 h1 span.ch { display:inline-block; }
+#s1 p { font-size:50px; color:var(--muted); margin-top:38px; font-weight:500; }
+#s1 .chip { display:inline-block; font:600 32px var(--mono); color:var(--green); border:3px solid var(--green); padding:10px 26px; border-radius:999px; margin-bottom:44px; background:var(--surface); }
+
+/* S2 역할 그림 */
+#s2cap { top:120px; }
+#agent { left:150px; top:380px; width:480px; height:320px; background:var(--board); color:var(--board-ink); border-radius:34px; box-shadow:0 30px 60px rgba(20,33,26,.22); text-align:center; padding-top:46px; }
+#agent .em { font-size:96px; line-height:1; }
+#agent b { display:block; font-size:58px; font-weight:900; margin-top:14px; }
+#agent small { display:block; font-size:30px; color:var(--board-dim); margin-top:8px; }
+#mcpbar { left:830px; top:220px; width:80px; height:720px; background:var(--green); border-radius:18px; transform-origin:50% 50%; display:flex; align-items:center; justify-content:center; }
+#mcpbar b { writing-mode:vertical-rl; text-orientation:upright; color:#fff; font:900 52px var(--mono); letter-spacing:.2em; }
+.ln { height:6px; background:var(--green); transform-origin:0 50%; border-radius:3px; }
+#ln0 { left:630px; top:537px; width:200px; }
+.tile { left:1080px; width:700px; height:124px; background:var(--surface); border:4px solid var(--line); border-radius:26px; display:flex; align-items:center; gap:26px; padding:0 30px; opacity:.35; }
+.tile .em { font-size:64px; width:80px; text-align:center; }
+.tile b { font-size:46px; font-weight:900; }
+.tile small { font-size:30px; color:var(--muted); margin-left:auto; }
+.tile.on { border-color:var(--green); }
+.tile i { font:700 24px var(--body); font-style:normal; background:var(--accent); color:var(--ink); border-radius:999px; padding:4px 14px; margin-left:10px; }
+
+/* S3 연결 추가 */
+#term { left:140px; top:210px; width:1000px; height:560px; background:var(--board); border-radius:28px; box-shadow:0 30px 70px rgba(20,33,26,.28); padding:30px 44px; font:500 44px/1.7 var(--mono); color:var(--board-ink); overflow:hidden; }
+#term .dots { position:absolute; left:34px; top:20px; }
+#term .dots i { display:inline-block; width:18px; height:18px; border-radius:50%; margin-right:10px; background:#7a9a8a; }
+#term .lines { margin-top:40px; white-space:pre-wrap; font-family:var(--body); font-weight:600; }
+#term .p { color:var(--board-dim); font-family:var(--mono); font-size:34px; }
+#term .ok { color:#7CE0A6; }
+#login { left:1230px; top:250px; width:560px; height:470px; background:var(--surface); border:4px solid var(--ink); border-radius:30px; box-shadow:0 26px 50px rgba(20,33,26,.18); padding:40px 44px; text-align:center; }
+#login .em { font-size:90px; line-height:1; }
+#login h3 { font-size:44px; font-weight:900; margin-top:18px; }
+#login p { font-size:30px; color:var(--muted); margin-top:12px; line-height:1.5; }
+#allow { left:130px; right:130px; bottom:44px; height:86px; border-radius:20px; background:var(--ink); color:#fff; font:800 40px/86px var(--body); }
+#ptr { left:0; top:0; width:56px; height:56px; }
+#okbadge { left:1380px; top:200px; background:var(--green); color:#fff; font:800 38px var(--body); padding:14px 30px; border-radius:999px; }
+#s3cap { top:880px; }
+
+/* S4 말로 시키기 */
+#ask { left:140px; top:150px; width:1640px; height:120px; background:var(--surface); border:4px solid var(--ink); border-radius:30px; padding:0 44px; display:flex; align-items:center; gap:28px; font-size:50px; font-weight:800; }
+#ask small { font:600 28px var(--mono); color:var(--muted); white-space:nowrap; }
+.slide { width:300px; height:190px; background:var(--surface); border:4px solid var(--ink); border-radius:18px; overflow:hidden; box-shadow:0 14px 28px rgba(20,33,26,.14); }
+.slide .hd { height:58px; display:flex; align-items:center; padding:0 18px; font:800 28px var(--body); color:#fff; }
+.slide .bd { padding:16px 18px; }
+.slide .bd b { display:block; height:12px; border-radius:6px; background:var(--line); margin-bottom:14px; }
+.slide .no { position:absolute; right:14px; bottom:10px; font:700 24px var(--mono); color:var(--muted); }
+#folder { left:1300px; top:330px; width:420px; height:200px; }
+#folder .em { font-size:150px; line-height:1; }
+#folder span { position:absolute; left:-20px; top:165px; width:190px; text-align:center; font:700 34px var(--mono); }
+#pdf { left:0; top:0; width:110px; height:140px; background:#fff; border:4px solid var(--danger); border-radius:12px; color:var(--danger); font:900 34px/130px var(--body); text-align:center; }
+#notion { left:1180px; top:580px; width:600px; height:300px; background:var(--surface); border:4px solid var(--ink); border-radius:24px; padding:26px 30px; }
+#notion h4 { font-size:36px; font-weight:900; margin-bottom:14px; }
+.nrow { display:flex; gap:14px; font-size:30px; font-weight:600; border-top:2px solid var(--line); padding:10px 0; }
+.nrow span:first-child { flex:1; }
+.nrow span:last-child { color:var(--green); font-family:var(--mono); }
+#s4cap { top:930px; }
+
+/* S5 어려운 프로그램 */
+#s5h { left:0; right:0; top:110px; text-align:center; font-size:84px; font-weight:900; }
+#editor { left:260px; top:270px; width:1400px; height:580px; background:#22272B; border-radius:24px; box-shadow:0 30px 70px rgba(0,0,0,.3); overflow:hidden; transform-origin:50% 50%; }
+.tb { position:absolute; height:34px; border-radius:6px; background:#3A4248; }
+.trk { position:absolute; left:30px; right:30px; height:58px; background:#2E3439; border-radius:8px; }
+.clip { position:absolute; top:6px; height:46px; border-radius:6px; }
+#many { left:1200px; top:300px; background:var(--danger); color:#fff; font:800 36px var(--body); padding:12px 26px; border-radius:999px; }
+#bubble { left:0; right:0; top:430px; text-align:center; }
+#bubble span { display:inline-block; background:var(--surface); border:5px solid var(--ink); border-radius:40px; padding:30px 60px; font-size:68px; font-weight:900; box-shadow:0 24px 50px rgba(20,33,26,.2); }
+#bubble small { display:block; font:600 30px var(--mono); color:var(--muted); margin-bottom:10px; }
+#tick { left:1560px; top:380px; width:130px; height:130px; border-radius:50%; background:var(--green); color:#fff; font:900 90px/130px var(--body); text-align:center; }
+
+/* S6 */
+#s6 .center { position:absolute; left:0; right:0; top:300px; text-align:center; }
+#s6 h2 { font-size:140px; font-weight:900; letter-spacing:-.02em; line-height:1.2; }
+#s6 p { font-size:56px; margin-top:40px; color:var(--muted); font-weight:600; }
+#s6 .brand { margin-top:70px; font:700 38px var(--mono); color:var(--green); letter-spacing:.08em; }
+</style></head>
+<body>
+<div class="tag">수요 AI 에이전트 빌더스 · <b>04</b></div>
+
+<div class="scene" id="s1"><div class="center">
+  <div class="chip" id="s1chip">강의자료 04 · MCP</div>
+  <h1 id="s1t"></h1>
+  <p id="s1sub">에이전트에 캔바와 노션을 연결해서, 말로 일 시키기</p>
+</div></div>
+
+<div class="scene" id="s2">
+  <div class="abs cap" id="s2cap"><span>MCP = 에이전트와 프로그램을 잇는 연결 규칙</span></div>
+  <div class="abs" id="agent"><div class="em">🤖</div><b>에이전트</b><small>"이거 해줘" 말로 요청</small></div>
+  <div class="abs ln" id="ln0"></div>
+  <div class="abs" id="mcpbar"><b>MCP</b></div>
+  <div id="tiles"></div>
+</div>
+
+<div class="scene" id="s3">
+  <div class="abs" id="term"><div class="dots"><i></i><i></i><i></i></div><div class="lines" id="termLines"></div></div>
+  <div class="abs" id="login"><div class="em">🎨</div><h3>캔바 연결 허용</h3><p>에이전트가 내 캔바에서<br>디자인을 만들고 읽습니다</p><div class="abs" id="allow">허용</div></div>
+  <svg class="abs" id="ptr" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.7 L11 13.8 L18 13.8 Z" fill="#14211A" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="abs" id="okbadge">✓ 캔바 연결됨</div>
+  <div class="abs cap" id="s3cap"><span>① 연결 추가 → ② 로그인하고 허용</span></div>
+</div>
+
+<div class="scene" id="s4">
+  <div class="abs" id="ask"><small>에이전트에게</small><span id="askText"></span></div>
+  <div id="slides"></div>
+  <div class="abs" id="folder"><div class="em">📁</div><span>04_mcp</span></div>
+  <div class="abs" id="pdf">PDF</div>
+  <div class="abs" id="notion"><h4><span class="em">📓</span> 노션 · AI 연습장</h4><div id="nrows"></div></div>
+  <div class="abs cap" id="s4cap"><span>말로 시키면, 캔바와 노션에서 일합니다</span></div>
+</div>
+
+<div class="scene" id="s5">
+  <div class="abs" id="s5h">처음 보는 프로그램도, 어려운 프로그램도</div>
+  <div class="abs" id="editor"></div>
+  <div class="abs" id="many">메뉴 수백 개</div>
+  <div class="abs" id="bubble"><span><small>에이전트에게</small>"앞부분 3초 자르고, 자막 넣어줘"</span></div>
+  <div class="abs" id="tick">✓</div>
+</div>
+
+<div class="scene" id="s6"><div class="center">
+  <h2 id="s6t">어려운 프로그램도<br><span class="hl" id="s6hl">말로 시키기</span></h2>
+  <p id="s6p">오늘, 캔바와 노션을 에이전트에 연결합니다</p>
+  <div class="brand" id="s6b">수요 AI 에이전트 빌더스</div>
+</div></div>
+
+<div id="bar2"></div><div id="bar"></div><div id="fade"></div>
+
+<script>
+const DUR = 40;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, s, d) => clamp((t - s) / d);
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeIO = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = .45) => clamp((t - a) / f) * clamp((b - t) / f);
+const typed = (s, p, cur) => s.slice(0, Math.round(clamp(p) * s.length)) + (cur ? '<span class="cursor"></span>' : '');
+const mv = (el, x, y, s = 1, o = 1, r = 0) => { el.style.opacity = o; el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; };
+const pop = (el, t, s) => { const p = P(t, s, .45); mv(el, 0, 0, p ? back(p) : 0, clamp(p * 3)); };
+
+/* ---------- 만들기 ---------- */
+const TITLE = 'MCP로 ', TITLE2 = '연결하기';
+$('s1t').innerHTML = [...TITLE].map(c => `<span class="ch">${c === ' ' ? '&nbsp;' : c}</span>`).join('') + '<span class="hl" id="s1hl">' + [...TITLE2].map(c => `<span class="ch">${c}</span>`).join('') + '</span>';
+const s1chars = [...document.querySelectorAll('#s1t .ch')];
+
+const TILES = [['🎬', '프리미어 프로', '컷 편집 · 자막'], ['🧊', '블렌더', '3D 장면'], ['🎨', '캔바', '디자인 · 슬라이드', 1], ['📓', '노션', '페이지 · 표', 1], ['📅', '구글 캘린더', '일정']];
+$('tiles').innerHTML = TILES.map((d, i) => `<div class="abs ln" id="ln${i + 1}" style="left:910px;top:${220 + i * 150 + 59}px;width:170px"></div><div class="abs tile" id="tile${i}" style="top:${220 + i * 150}px"><span class="em">${d[0]}</span><b>${d[1]}</b>${d[3] ? '<i>오늘</i>' : ''}<small>${d[2]}</small></div>`).join('');
+const TT = [7.0, 7.6, 8.2, 8.8, 9.4];
+
+const SLIDES = [['캔바란?', '#7D2AE8'], ['무엇을 만들까', '#00A3A3'], ['템플릿', '#F28C28'], ['함께 편집', '#1F5E46'], ['내보내기', '#C0392B'], ['정리', '#2E5AA8']];
+$('slides').innerHTML = SLIDES.map((s, i) => `<div class="abs slide" id="sl${i}" style="left:${140 + (i % 3) * 330}px;top:${330 + Math.floor(i / 3) * 230}px"><div class="hd" style="background:${s[1]}">${s[0]}</div><div class="bd"><b style="width:80%"></b><b style="width:60%"></b><b style="width:70%"></b></div><span class="no">${i + 1}</span></div>`).join('');
+const NROWS = [['교직원 연수 자료 제출', '3/4'], ['학부모 총회 준비', '3/14'], ['체험학습 동의서 회수', '3/21']];
+$('nrows').innerHTML = NROWS.map((r, i) => `<div class="nrow" id="nr${i}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+
+// 편집기: 메뉴 버튼과 트랙
+let ed = '';
+for (let r = 0; r < 3; r++) for (let c = 0; c < 22; c++) ed += `<div class="tb" style="left:${30 + c * 61}px;top:${24 + r * 44}px;width:${40 + (c * 7 + r * 13) % 18}px"></div>`;
+ed += '<div class="abs" style="left:30px;top:170px;width:820px;height:190px;background:#111;border-radius:10px"></div>';
+for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) ed += `<div class="tb" style="left:${880 + c * 120}px;top:${170 + r * 48}px;width:100px"></div>`;
+const CL = ['#4A6FA5', '#D9822B', '#7D2AE8', '#1F7A4D'];
+for (let k = 0; k < 4; k++) { ed += `<div class="trk" style="top:${380 + k * 48}px;height:42px">`; for (let j = 0; j < 5; j++) ed += `<div class="clip" style="top:5px;height:32px;left:${20 + j * 260 + (k * 37) % 90}px;width:${150 + (j * 53 + k * 29) % 90}px;background:${CL[k]}"></div>`; ed += '</div>'; }
+$('editor').innerHTML = ed;
+
+const ASK1 = '캔바 공식 MCP를 연결해줘.';
+const ASK2 = ['캔바 소개 슬라이드 6페이지 만들어줘', 'PDF로 내보내서 작업 폴더에 저장해줘', '노션에 할 일과 마감일을 표로 정리해줘'];
+
+/* ---------- 장면 ---------- */
+function s1(t) {
+  $('s1').style.opacity = win(t, 0, 4.6, .3);
+  mv($('s1chip'), 0, (1 - easeOut(P(t, .15, .6))) * 40, 1, easeOut(P(t, .15, .6)));
+  s1chars.forEach((c, i) => { const p = easeOut(P(t, .5 + i * .07, .5)); mv(c, 0, (1 - p) * 70, 1, p); });
+  $('s1hl').style.backgroundSize = (easeOut(P(t, 1.5, .8)) * 100) + '% 100%';
+  const p2 = easeOut(P(t, 1.9, .6)); mv($('s1sub'), 0, (1 - p2) * 30, 1, p2);
+  $('s1').style.transform = `translateY(${-(1 - clamp((4.6 - t) / .5)) * 40}px)`;
+}
+function s2(t) {
+  $('s2').style.opacity = win(t, 4.4, 12.4, .45);
+  const ap = easeOut(P(t, 4.7, .7)); mv($('agent'), (1 - ap) * -200, 0, 1, ap);
+  const bp = easeOut(P(t, 5.6, .7)); $('mcpbar').style.transform = `scaleY(${bp})`; $('mcpbar').style.opacity = clamp(bp * 2);
+  $('ln0').style.transform = `scaleX(${easeOut(P(t, 6.3, .4))})`;
+  TILES.forEach((_, i) => {
+    const ip = easeOut(P(t, 5.0 + i * .12, .5)); const tl = $('tile' + i);
+    const on = P(t, TT[i], .35);
+    $('ln' + (i + 1)).style.transform = `scaleX(${easeOut(P(t, TT[i] - .25, .3))})`;
+    tl.style.opacity = (.35 + .65 * on) * ip;
+    tl.style.transform = `translateX(${(1 - ip) * 120}px) scale(${1 + Math.sin(on * Math.PI) * .05})`;
+    tl.classList.toggle('on', on > 0);
+  });
+  const cp = easeOut(P(t, 9.9, .6)); mv($('s2cap'), 0, (1 - cp) * -30, 1, cp);
+}
+function s3(t) {
+  $('s3').style.opacity = win(t, 12.2, 19.4, .4);
+  const pin = easeOut(P(t, 12.3, .6)); mv($('term'), 0, (1 - pin) * 60, 1, pin);
+  const ty = P(t, 12.9, 1.4);
+  let html = `<span class="p">에이전트에게 ›</span>\n${typed(ASK1, ty, ty < 1)}\n`;
+  if (t > 14.5) html += `\n<span class="ok">✓ canva 연결을 추가했어요</span>\n`;
+  if (t > 17.0) html += `<span class="ok">✓ 로그인 완료, 이제 캔바를 쓸 수 있어요</span>`;
+  $('termLines').innerHTML = html;
+  const lp = easeOut(P(t, 15.0, .6)); mv($('login'), (1 - lp) * 200, 0, 1, lp);
+  // 마우스: 화면 아래에서 허용 버튼으로
+  const mp = easeIO(P(t, 15.6, .9)); const x0 = 1700, y0 = 1000, x1 = 1500, y1 = 640;
+  const press = P(t, 16.55, .12) * (1 - P(t, 16.7, .12));
+  mv($('ptr'), x0 + (x1 - x0) * mp, y0 + (y1 - y0) * mp, 1 - press * .15, clamp(P(t, 15.5, .3)) * (1 - P(t, 18.2, .3)));
+  const ok = t > 16.65; $('allow').style.background = ok ? 'var(--green)' : 'var(--ink)'; $('allow').textContent = ok ? '✓ 허용됨' : '허용';
+  $('allow').style.transform = `scale(${1 - press * .06})`;
+  pop($('okbadge'), t, 16.9);
+  const cp = easeOut(P(t, 17.5, .5)); mv($('s3cap'), 0, (1 - cp) * 30, 1, cp);
+}
+function s4(t) {
+  $('s4').style.opacity = win(t, 19.2, 29.2, .4);
+  const ap = easeOut(P(t, 19.3, .5)); mv($('ask'), 0, (1 - ap) * -40, 1, ap);
+  const k = t < 23.6 ? 0 : t < 26.0 ? 1 : 2; const st = [19.6, 23.6, 26.0][k];
+  const ty = P(t, st, 1.0); $('askText').innerHTML = typed(ASK2[k], ty, ty < 1);
+  SLIDES.forEach((_, i) => pop($('sl' + i), t, 21.0 + i * .35));
+  const fp = easeOut(P(t, 23.9, .5)); mv($('folder'), 0, (1 - fp) * 40, 1, fp);
+  // PDF: 슬라이드 묶음에서 폴더로
+  const dp = easeIO(P(t, 24.8, .8)); const sx = 560, sy = 420, ex = 1340, ey = 340;
+  const arc = Math.sin(dp * Math.PI) * -160;
+  const pin = P(t, 24.6, .2), pout = P(t, 25.55, .15);
+  mv($('pdf'), sx + (ex - sx) * dp, sy + (ey - sy) * dp + arc, 1 - dp * .35, pin * (1 - pout), dp * 20);
+  const bounce = P(t, 25.55, .4); $('folder').querySelector('.em').style.transform = `scale(${1 + Math.sin(bounce * Math.PI) * .12})`;
+  const np = easeOut(P(t, 26.2, .5)); mv($('notion'), (1 - np) * 120, 0, 1, np);
+  NROWS.forEach((_, i) => { const p = easeOut(P(t, 26.9 + i * .3, .35)); mv($('nr' + i), (1 - p) * 40, 0, 1, p); });
+  const cp = easeOut(P(t, 27.6, .5)); mv($('s4cap'), 0, (1 - cp) * 30, 1, cp);
+}
+function s5(t) {
+  $('s5').style.opacity = win(t, 29.0, 35.2, .4);
+  const hp = easeOut(P(t, 29.1, .5)); mv($('s5h'), 0, (1 - hp) * -40, 1, hp);
+  const ep = easeOut(P(t, 29.3, .6)); const tidy = easeIO(P(t, 31.2, .8));
+  mv($('editor'), 0, (1 - ep) * 80, 1 - tidy * .45, ep * (1 - tidy * .8));
+  $('many').style.transform = `scale(${(() => { const p = P(t, 29.8, .4); return p ? back(p) : 0; })()})`;
+  $('many').style.opacity = clamp(P(t, 29.8, .4) * 3) * (1 - tidy);
+  const bp = P(t, 31.8, .5); mv($('bubble'), 0, (1 - easeOut(bp)) * 40, bp ? .85 + back(bp) * .15 : 0, clamp(bp * 2));
+  pop($('tick'), t, 33.0);
+}
+function s6(t) {
+  $('s6').style.opacity = win(t, 35.0, 40.4, .4);
+  const p1 = easeOut(P(t, 35.2, .7)); mv($('s6t'), 0, (1 - p1) * 60, 1, p1);
+  $('s6hl').style.backgroundSize = (easeOut(P(t, 36.0, .7)) * 100) + '% 100%';
+  const p2 = easeOut(P(t, 36.3, .6)); mv($('s6p'), 0, (1 - p2) * 30, 1, p2);
+  const p3 = easeOut(P(t, 36.8, .6)); mv($('s6b'), 0, (1 - p3) * 24, 1, p3);
+}
+function render(t) {
+  t = clamp(t, 0, DUR);
+  s1(t); s2(t); s3(t); s4(t); s5(t); s6(t);
+  $('bar').style.width = (t / DUR * 100) + '%';
+  $('fade').style.opacity = clamp((t - 39.5) / .5);
+}
+window.render = render;
+const q = new URLSearchParams(location.search);
+render(q.has('t') ? Number(q.get('t')) : 0);
+</script>
+</body></html>
