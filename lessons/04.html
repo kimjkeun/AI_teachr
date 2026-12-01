@@ -23,7 +23,7 @@
 
 <div class="wrap">
   <section class="lesson-hero">
-    <div class="meta"><span><b>강의자료 04</b></span><span>바깥 서비스 연결</span><span>약 60분</span><span>Windows · PowerShell 기준</span><span>노션 · 캔바 계정</span></div>
+    <div class="meta"><span><b>강의자료 04</b></span><span>바깥 서비스 연결</span><span>약 65분</span><span>Windows · PowerShell 기준</span><span>노션 · 캔바 계정</span></div>
     <h1>MCP로 노션·캔바 연결하기</h1>
     <p class="goal">오늘의 목표: 내 폴더 안에서만 일하던 에이전트에 <span class="mark">노션과 캔바를 연결</span>해서, 폴더의 파일을 읽고 그 결과를 바로 노션 페이지와 캔바 디자인으로 만들어 봅니다.</p>
     <div class="takeaways">
@@ -37,7 +37,7 @@
     <nav class="toc" aria-label="오늘의 순서" id="toc">
       <a href="#s0"><b><span>0</span></b>MCP가 뭐예요?<small>10분</small></a>
       <a href="#s1"><b><span>1</span></b>준비<small>5분</small></a>
-      <a href="#s2"><b><span>2</span></b>캔바 연결 · 만들기<small>15분</small></a>
+      <a href="#s2"><b><span>2</span></b>캔바 연결 · 만들기<small>22분</small></a>
       <a href="#s3"><b><span>3</span></b>노션 연결<small>10분</small></a>
       <a href="#s4"><b><span>4</span></b>노션에 정리 · 함께 쓰기<small>12분</small></a>
       <a href="#s5"><b><span>5</span></b>연결 관리 · 안전<small>8분</small></a>
@@ -54,7 +54,7 @@
         <div class="sub">
           <h3><span class="k">0-1</span>MCP는 어떤 역할을 하나</h3>
           <div class="mcp-map" role="img" aria-label="나는 에이전트에게 말로 요청하고, 에이전트는 MCP로 연결된 프로그램과 서비스의 도구를 골라 실행합니다.">
-            <div class="mm-node"><span class="ico">🙋</span><b>나</b><small>"체험학습 안내 카드 만들어줘"</small></div>
+            <div class="mm-node"><span class="ico">🙋</span><b>나</b><small>"캔바 소개 슬라이드 만들어줘"</small></div>
             <i class="mm-arrow" aria-hidden="true">→</i>
             <div class="mm-node agent"><span class="ico">🤖</span><b>에이전트</b><small>알맞은 도구를 골라 실행</small></div>
             <i class="mm-arrow" aria-hidden="true">⇄</i>
@@ -143,7 +143,7 @@
 
       <!-- 2 -->
       <section class="step" id="s2" data-step="s2">
-        <div class="step-head"><span class="n">2</span><h2>캔바 연결하고 만들기</h2><span class="time">15분</span></div>
+        <div class="step-head"><span class="n">2</span><h2>캔바 연결하고 만들기</h2><span class="time">22분</span></div>
         <p class="lead">먼저 익숙한 캔바부터 연결합니다. 연결은 두 번에 끝납니다. <b>① 연결 추가</b> → <b>② 로그인하고 허용</b>.</p>
 
         <div class="sub">
@@ -163,10 +163,31 @@
         </div>
 
         <div class="sub">
-          <h3><span class="k">2-3</span>폴더 → 캔바</h3>
-          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>공문 폴더의 체험학습 안내 PDF를 읽고, 캔바에서 학부모님께 보낼 안내 카드를 만들어줘.</pre><button class="copy" type="button">복사</button></div>
-          <p>에이전트가 캔바 도구를 써도 되는지 물으면 허락하세요. 확인: 캔바를 열어 <b>최근 디자인</b>에 새 카드가 있나요? 날짜, 장소, 준비물이 맞게 들어갔는지 <b>내 눈으로</b> 확인합니다.</p>
-          <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>제목을 더 크게 하고, 준비물은 눈에 띄게 바꿔줘.</pre><button class="copy" type="button">복사</button></div>
+          <h3><span class="k">2-3</span>슬라이드 만들고 고치기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>캔바 소개에 대한 슬라이드를 6페이지로 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>에이전트가 캔바 도구를 써도 되는지 물으면 허락하세요. 확인: 캔바를 열어 <b>최근 디자인</b>에 새 슬라이드가 있나요? 6페이지인지, 내용이 맞는지 <b>내 눈으로</b> 확인합니다.</p>
+          <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>3페이지 제목을 더 크게 하고, 전체 색을 차분하게 바꿔줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-4</span>노션 소개 슬라이드</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>노션 소개와 사용법을 설명하는 슬라이드를 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>다음 단계에서 연결할 노션을, 이 슬라이드로 먼저 훑어봅니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-5</span>캔바 → 폴더 (내보내기)</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>노션 소개 슬라이드를 PDF로 내보내서 작업 폴더에 저장해줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>확인: 탐색기에서 <code class="i">04_mcp</code> 폴더에 PDF가 생겼나요? 캔바에서 만든 것을 <b>말로만</b> 내 폴더로 받아 왔습니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-6</span>내 업무·수업 자료 만들기</h3>
+          <p>이제 선생님께 필요한 자료를 <b>자유롭게</b> 만들어 보세요. 예시를 고쳐 써도 됩니다.</p>
+          <div class="cmd prompt"><span class="lbl">예시 · 담임</span><pre>학부모 총회 때 쓸 담임용 발표 자료를 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">예시 · 업무</span><pre>교직원 신학년 연수 안내 자료를 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">예시 · 수업</span><pre>고등학교 수학 이항분포 수업 자료를 슬라이드로 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="tip"><b>원하는 것을 구체적으로 말할수록</b> 결과가 좋아집니다. 학년, 페이지 수, 꼭 들어갈 내용을 덧붙여 보세요. 학생 이름 같은 <b>개인정보는 넣지 않습니다.</b></div>
         </div>
         <button class="done-btn" type="button" data-done="s2" aria-pressed="false">캔바 디자인 완성</button>
       </section>
