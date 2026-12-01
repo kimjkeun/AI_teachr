@@ -6,7 +6,7 @@
 <title>MCP로 노션·캔바 연결하기 | 수요 AI 에이전트 빌더스</title>
 <meta name="description" content="수요 AI 에이전트 빌더스 강의자료 04: MCP가 무엇인지 알고, 에이전트에 노션과 캔바를 연결해 폴더의 파일을 노션 페이지와 캔바 디자인으로 만들어 봅니다.">
 <meta property="og:title" content="MCP로 노션·캔바 연결하기 | 수요 AI 에이전트 빌더스">
-<meta property="og:description" content="에이전트에 노션과 캔바를 연결하는 플러그, MCP.">
+<meta property="og:description" content="에이전트에 캔바와 노션을 연결하는 규칙, MCP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -28,7 +28,7 @@
     <p class="goal">오늘의 목표: 내 폴더 안에서만 일하던 에이전트에 <span class="mark">노션과 캔바를 연결</span>해서, 폴더의 파일을 읽고 그 결과를 바로 노션 페이지와 캔바 디자인으로 만들어 봅니다.</p>
     <div class="takeaways">
       <span><b>①</b>MCP가 무엇인지</span>
-      <span><b>②</b>노션 · 캔바 연결하기</span>
+      <span><b>②</b>캔바 · 노션 연결하기</span>
       <span><b>③</b>연결 보기 · 끊기 · 안전</span>
     </div>
   </section>
@@ -37,9 +37,9 @@
     <nav class="toc" aria-label="오늘의 순서" id="toc">
       <a href="#s0"><b><span>0</span></b>MCP가 뭐예요?<small>10분</small></a>
       <a href="#s1"><b><span>1</span></b>준비<small>5분</small></a>
-      <a href="#s2"><b><span>2</span></b>노션 연결<small>10분</small></a>
-      <a href="#s3"><b><span>3</span></b>노션에 정리하기<small>12분</small></a>
-      <a href="#s4"><b><span>4</span></b>캔바 연결 · 만들기<small>15분</small></a>
+      <a href="#s2"><b><span>2</span></b>캔바 연결 · 만들기<small>15분</small></a>
+      <a href="#s3"><b><span>3</span></b>노션 연결<small>10분</small></a>
+      <a href="#s4"><b><span>4</span></b>노션에 정리 · 함께 쓰기<small>12분</small></a>
       <a href="#s5"><b><span>5</span></b>연결 관리 · 안전<small>8분</small></a>
       <a href="#keys" class="faq-link"><b>⌘</b>명령 모음<small>표</small></a>
       <a href="#faq" class="faq-link"><b>?</b>막혔을 때<small>상시</small></a>
@@ -49,15 +49,70 @@
       <!-- 0 -->
       <section class="step" id="s0" data-step="s0">
         <div class="step-head"><span class="n">0</span><h2>MCP가 뭐예요?</h2><span class="time">10분</span></div>
-        <p class="lead">지금까지 에이전트는 <b>내 컴퓨터의 작업 폴더</b> 안에서만 일했습니다. 노션 페이지나 캔바 디자인은 손댈 수 없었죠. <b>MCP</b>는 에이전트를 다른 서비스에 꽂는 <b>연결 플러그</b>입니다.</p>
-        <div class="screen">[내 작업 폴더]  ←  에이전트  →  <span class="ok">MCP</span>  →  [노션]
-                                    <span class="ok">MCP</span>  →  [캔바]</div>
-        <ul class="plain">
-          <li><b>USB처럼 규격이 정해져 있습니다.</b> 서비스 회사가 MCP를 만들어 두면, Claude든 Codex든 같은 방법으로 꽂아 쓸 수 있습니다.</li>
-          <li><b>연결 = 내 계정을 빌려주는 것</b>입니다. 처음 연결할 때 서비스에 로그인하고 "허용"을 누르면, 에이전트가 <b>내 이름으로</b> 페이지를 읽고 만듭니다.</li>
-          <li><b>웹 AI와 다른 점</b>: 내 폴더의 파일과 바깥 서비스를 <b>한 번에</b> 다룹니다. "이 폴더 공문을 읽고 노션에 정리해줘"가 한 문장으로 됩니다.</li>
-        </ul>
-        <div class="tip"><b>노션·캔바만 있는 게 아닙니다.</b> 요즘은 많은 서비스가 MCP를 내놓고 있습니다. 오늘 연결하는 방법은 다른 서비스에도 거의 그대로 쓰입니다.</div>
+        <p class="lead">AI 에이전트는 머리는 좋지만 혼자서는 <b>대화창과 내 폴더 밖</b>을 만질 수 없습니다. 내 캘린더도, 캔바 디자인도, 프리미어 프로의 영상도요. <b>MCP</b>는 에이전트를 이런 프로그램과 서비스에 <b>연결해서 조종하게 해 주는 규칙</b>입니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">0-1</span>MCP는 어떤 역할을 하나</h3>
+          <div class="mcp-map" role="img" aria-label="나는 에이전트에게 말로 요청하고, 에이전트는 MCP로 연결된 프로그램과 서비스의 도구를 골라 실행합니다.">
+            <div class="mm-node"><span class="ico">🙋</span><b>나</b><small>"체험학습 안내 카드 만들어줘"</small></div>
+            <i class="mm-arrow" aria-hidden="true">→</i>
+            <div class="mm-node agent"><span class="ico">🤖</span><b>에이전트</b><small>알맞은 도구를 골라 실행</small></div>
+            <i class="mm-arrow" aria-hidden="true">⇄</i>
+            <div class="mm-bus"><b>MCP</b><small>공통 연결 규칙</small></div>
+            <ul class="mm-apps">
+              <li><span>🎬</span><b>프리미어 프로</b><small>컷 자르기 · 자막 넣기</small></li>
+              <li><span>🧊</span><b>블렌더</b><small>3D 물체 만들기 · 렌더링</small></li>
+              <li class="today"><span>🎨</span><b>캔바 <em>오늘 실습</em></b><small>디자인 만들기 · 찾기</small></li>
+              <li class="today"><span>📓</span><b>노션 <em>오늘 실습</em></b><small>페이지 만들기 · 검색</small></li>
+              <li><span>📅</span><b>구글 캘린더</b><small>일정 보기 · 만들기</small></li>
+            </ul>
+          </div>
+          <ol class="plain mm-steps">
+            <li><b>나</b>는 하고 싶은 일을 <b>말로</b> 요청합니다.</li>
+            <li><b>에이전트</b>는 MCP로 연결된 프로그램들의 도구 중에서 알맞은 것을 고릅니다.</li>
+            <li><b>MCP</b>가 그 요청을 프로그램에 전하고, 프로그램이 실제로 실행한 결과를 다시 에이전트에게 돌려줍니다.</li>
+          </ol>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">0-2</span>회사들은 왜 MCP를 만들까</h3>
+          <div class="why4">
+            <div><span class="big">새 사용자</span><p><b>에이전트가 제품을 쓰기 시작했습니다.</b> 사람이 화면을 누르던 일을 이제 에이전트가 대신합니다.</p></div>
+            <div><span class="big">없으면 밀림</span><p><b>MCP가 없는 제품은 에이전트가 못 씁니다.</b> 사용자는 에이전트와 잘 붙는 제품으로 옮겨 갑니다.</p></div>
+          </div>
+          <p>그래서 캔바, 노션, 어도비, GitHub, 카카오 같은 회사들이 <b>에이전트에게 문을 열어 두려고</b> 앞다투어 MCP를 내놓고 있습니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">0-3</span>무엇을 연결할 수 있나</h3>
+          <div class="uses">
+            <div><span class="ico">🎬</span><b>영상 · 3D</b><p>컷 편집, 자막, 3D 장면 만들기를 말로 시키기.</p><small>프리미어 프로 · 다빈치 리졸브 · 블렌더</small></div>
+            <div><span class="ico">🎨</span><b>디자인</b><p>안내 카드, 포스터, 발표 자료 만들기.</p><small>캔바 · 피그마</small></div>
+            <div><span class="ico">📓</span><b>문서 · 기록</b><p>페이지 만들기, 표로 정리하기, 찾아 읽기.</p><small>노션 · 구글 문서 · 구글 시트</small></div>
+            <div><span class="ico">📅</span><b>일정 · 메일</b><p>마감일을 일정에 넣기, 메일 찾아 요약하기.</p><small>구글 캘린더 · 지메일</small></div>
+            <div><span class="ico">💬</span><b>메신저</b><p>정리한 결과를 내 카톡으로 보내기.</p><small>카카오 PlayMCP</small></div>
+            <div><span class="ico">🚀</span><b>만들기 · 배포</b><p>만든 웹앱을 올리고 주소 받기. 06에서 씁니다.</p><small>GitHub · Vercel</small></div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">0-4</span>정리: 처음 보는 프로그램도, 어려운 프로그램도</h3>
+          <p class="lead">메뉴가 수백 개인 영상 편집기, 한 번도 안 써 본 3D 프로그램, 오늘 처음 가입한 서비스라도 MCP로 연결하면 <span class="mark">에이전트에게 말로 시켜서 다룰 수 있습니다.</span> 새 소프트웨어를 쓸 때마다 메뉴와 사용법부터 익혀야 했던 부담을 에이전트가 덜어 줍니다. 선생님은 <b>무엇을 원하는지 말하고, 결과를 내 눈으로 확인</b>하면 됩니다.</p>
+          <div class="tip"><b>03의 라이브러리와 다른 점</b>: 라이브러리는 에이전트가 <b>파이썬으로 직접 일하게</b> 해 주는 앱이고, MCP는 <b>이미 있는 프로그램과 서비스를 조종하게</b> 해 주는 연결선입니다. 오늘은 이 중 <b>캔바와 노션</b>을 연결해 봅니다. 순서는 늘 같습니다. <b>① 연결 추가 → ② 로그인하고 허용 → ③ 말로 시키기</b>.</div>
+        </div>
+
+        <details>
+          <summary>더 알아보기 · MCP라는 이름과 지금까지</summary>
+          <div class="body">
+            <p><b>MCP = Model Context Protocol.</b> Model은 AI 모델, Context는 AI가 일할 때 필요한 정보와 도구, Protocol은 서로 약속한 규칙입니다. 합치면 "AI가 바깥의 정보와 도구를 쓰는 방법을 정한 공통 규칙"입니다.</p>
+            <ul class="plain">
+              <li><b>2024년 11월</b> Anthropic이 공개 규격으로 발표</li>
+              <li><b>2025년</b> OpenAI, Google, Microsoft가 차례로 채택</li>
+              <li><b>2025년 말</b> 한 회사 소유가 아닌 중립 재단(리눅스 재단 산하)에서 함께 관리</li>
+            </ul>
+            <p>에이전트는 MCP 서버에 먼저 "너 뭐 할 수 있어?"라고 물어 <b>도구 목록</b>을 받고, 내 요청에 맞는 도구를 골라 씁니다. 프리미어 프로처럼 <b>내 컴퓨터에 설치된 프로그램</b>은 컴퓨터 안에서, 캔바·노션처럼 <b>인터넷 서비스</b>는 주소(<code class="i">mcp.canva.com</code>)로 연결합니다.</p>
+          </div>
+        </details>
         <button class="done-btn" type="button" data-done="s0" aria-pressed="false">이해했어요</button>
       </section>
 
@@ -70,15 +125,16 @@
         <div class="sub">
           <h3><span class="k">1-1</span>계정 확인</h3>
           <ul class="plain">
-            <li><b>노션</b> 계정 (무료 계정이면 충분합니다)</li>
             <li><b>캔바</b> 계정 (선생님은 캔바 교육용을 무료로 쓸 수 있습니다)</li>
+            <li><b>노션</b> 계정 (무료 계정이면 충분합니다)</li>
             <li>학교 업무용 워크스페이스보다 <b>개인 연습용 계정</b>을 권합니다. 이유는 5단계에서 이야기합니다.</li>
           </ul>
+          <div class="tip"><b>노션이 처음이라면</b>: 노션은 <b>인터넷 공책</b>입니다. notion.com에서 가입하면 왼쪽에 <b>페이지</b>(공책 한 장)가 목록으로 쌓입니다. 오늘은 에이전트가 페이지를 만들어 주니, 우리는 <b>열어서 보기만</b> 하면 됩니다.</div>
         </div>
 
         <div class="sub">
           <h3><span class="k">1-2</span>작업 폴더와 실습 파일</h3>
-          <p>03에서 쓴 가짜 공문 자료를 새 폴더에 받습니다.</p>
+          <p>03에서 쓴 가짜 실습 자료를 새 폴더에 받습니다.</p>
           <div class="cmd"><span class="lbl">PowerShell</span><pre>mkdir C:\projects\04_mcp -Force; cd C:\projects\04_mcp; Invoke-WebRequest https://kimjkeun.github.io/AI_teachr/assets/samples/tools-sample.zip -OutFile s.zip; Expand-Archive s.zip -DestinationPath . -Force; Remove-Item s.zip; explorer .</pre><button class="copy" type="button">복사</button></div>
           <p><code class="i">PS C:\projects\04_mcp&gt;</code>가 보이는 상태로 2단계로 갑니다. 에이전트는 아직 켜지 않습니다.</p>
         </div>
@@ -87,75 +143,80 @@
 
       <!-- 2 -->
       <section class="step" id="s2" data-step="s2">
-        <div class="step-head"><span class="n">2</span><h2>노션 연결하기</h2><span class="time">10분</span></div>
-        <p class="lead">연결은 두 번에 끝납니다. <b>① 플러그 꽂기</b>(명령 한 줄) → <b>② 로그인하고 허용</b>.</p>
+        <div class="step-head"><span class="n">2</span><h2>캔바 연결하고 만들기</h2><span class="time">15분</span></div>
+        <p class="lead">먼저 익숙한 캔바부터 연결합니다. 연결은 두 번에 끝납니다. <b>① 연결 추가</b> → <b>② 로그인하고 허용</b>.</p>
 
         <div class="sub">
-          <h3><span class="k">2-1</span>플러그 꽂기</h3>
-          <div class="cmd"><span class="lbl">PowerShell</span><pre><span data-t="notionAdd">claude mcp add --transport http notion https://mcp.notion.com/mcp</span></pre><button class="copy" type="button">복사</button></div>
-          <p>주소 <code class="i">mcp.notion.com</code>은 <b>노션이 직접 운영하는 공식 MCP</b>입니다.</p>
+          <h3><span class="k">2-1</span>연결 추가하기</h3>
+          <p>두 방법 중 <b>편한 쪽 하나</b>만 하면 됩니다.</p>
+          <div class="cmd prompt"><span class="lbl">방법 1 · 에이전트에게 부탁하기</span><pre>캔바 공식 MCP를 연결해줘. 주소는 https://mcp.canva.com/mcp 야.</pre><button class="copy" type="button">복사</button></div>
+          <p>에이전트(<code class="i" data-t="cmd">claude</code>)를 켜고 보냅니다. 연결이 추가되면 에이전트를 <code class="i">/exit</code>로 끄고 <b>다시 켜야</b> 캔바가 보입니다.</p>
+          <div class="cmd"><span class="lbl">방법 2 · PowerShell에 직접 입력</span><pre><span data-t="canvaAdd">claude mcp add --transport http canva https://mcp.canva.com/mcp</span></pre><button class="copy" type="button">복사</button></div>
+          <p>주소 <code class="i">mcp.canva.com</code>은 <b>캔바가 직접 운영하는 공식 MCP</b>입니다.</p>
         </div>
 
         <div class="sub">
           <h3><span class="k">2-2</span>로그인하고 허용</h3>
-          <p><b data-t="loginN">에이전트를 켜고 /mcp 입력 → notion 고르기 → Authenticate</b></p>
+          <p><b data-t="loginC">에이전트를 켜고 /mcp 입력 → canva 고르기 → Authenticate</b></p>
           <div class="cmd"><span class="lbl">PowerShell</span><pre><span data-t="cmd">claude</span></pre><button class="copy" type="button">복사</button></div>
-          <p>브라우저에 노션 화면이 뜨면 로그인하고, <b>어떤 권한을 주는지 읽은 뒤</b> 허용을 누릅니다. 창을 닫고 터미널로 돌아옵니다.</p>
+          <p>브라우저에 캔바 화면이 뜨면 로그인하고, <b>어떤 권한을 주는지 읽은 뒤</b> 허용을 누릅니다. 창을 닫고 터미널로 돌아옵니다.</p>
         </div>
 
         <div class="sub">
-          <h3><span class="k">2-3</span>연결됐는지 확인</h3>
-          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>노션 연결됐어? 내 노션에 있는 페이지 제목 몇 개만 알려줘.</pre><button class="copy" type="button">복사</button></div>
-          <p>내 노션의 페이지 제목이 나오면 성공입니다. 에이전트가 노션 도구를 써도 되는지 물으면 허락하세요.</p>
+          <h3><span class="k">2-3</span>폴더 → 캔바</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>공문 폴더의 체험학습 안내 PDF를 읽고, 캔바에서 학부모님께 보낼 안내 카드를 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>에이전트가 캔바 도구를 써도 되는지 물으면 허락하세요. 확인: 캔바를 열어 <b>최근 디자인</b>에 새 카드가 있나요? 날짜, 장소, 준비물이 맞게 들어갔는지 <b>내 눈으로</b> 확인합니다.</p>
+          <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>제목을 더 크게 하고, 준비물은 눈에 띄게 바꿔줘.</pre><button class="copy" type="button">복사</button></div>
         </div>
-        <button class="done-btn" type="button" data-done="s2" aria-pressed="false">노션 연결 성공</button>
+        <button class="done-btn" type="button" data-done="s2" aria-pressed="false">캔바 디자인 완성</button>
       </section>
 
       <!-- 3 -->
       <section class="step" id="s3" data-step="s3">
-        <div class="step-head"><span class="n">3</span><h2>노션에 정리하기</h2><span class="time">12분</span></div>
-        <p class="lead">내 폴더의 파일을 읽고, 결과를 노션에 바로 씁니다. 웹 AI였다면 파일 올리기 → 답 복사 → 노션에 붙여 넣기를 했을 일입니다.</p>
+        <div class="step-head"><span class="n">3</span><h2>노션 연결하기</h2><span class="time">10분</span></div>
+        <p class="lead">방법은 캔바와 똑같습니다. 서비스 이름만 바뀝니다.</p>
 
         <div class="sub">
-          <h3><span class="k">3-1</span>폴더 → 노션</h3>
-          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>공문 폴더의 PDF 3개를 읽고, 노션에 'AI 연습장' 페이지를 만들어서 할 일과 마감일을 표로 정리해줘.</pre><button class="copy" type="button">복사</button></div>
-          <p>확인: 노션을 열어 보세요. 왼쪽 목록에 <b>AI 연습장</b> 페이지가 생기고, 공문 3건의 할 일과 마감일이 표로 들어 있나요?</p>
+          <h3><span class="k">3-1</span>연결 추가하기</h3>
+          <p>캔바 때와 같은 두 방법입니다.</p>
+          <div class="cmd prompt"><span class="lbl">방법 1 · 에이전트에게 부탁하기</span><pre>노션 공식 MCP를 연결해줘. 주소는 https://mcp.notion.com/mcp 야.</pre><button class="copy" type="button">복사</button></div>
+          <p>연결이 추가되면 에이전트를 <code class="i">/exit</code>로 끄고 다시 켭니다.</p>
+          <div class="cmd"><span class="lbl">방법 2 · 에이전트를 /exit로 끄고 PowerShell에 직접 입력</span><pre><span data-t="notionAdd">claude mcp add --transport http notion https://mcp.notion.com/mcp</span></pre><button class="copy" type="button">복사</button></div>
+          <p>주소 <code class="i">mcp.notion.com</code>은 <b>노션이 직접 운영하는 공식 MCP</b>입니다.</p>
         </div>
 
         <div class="sub">
-          <h3><span class="k">3-2</span>노션 → 에이전트</h3>
-          <p>이번에는 거꾸로, 노션에 있는 내용을 읽게 합니다.</p>
-          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>노션 'AI 연습장' 페이지를 읽고, 마감이 제일 빠른 일이 뭔지 알려줘.</pre><button class="copy" type="button">복사</button></div>
-          <div class="tip"><b>더 해보기</b>: 노션에서 표에 줄 하나를 <b>직접</b> 추가한 뒤 3-2를 다시 물어보세요. 에이전트가 내가 고친 내용까지 읽습니다.</div>
+          <h3><span class="k">3-2</span>로그인하고 허용</h3>
+          <p><b data-t="loginN">에이전트를 켜고 /mcp 입력 → notion 고르기 → Authenticate</b></p>
+          <p>로그인할 때 <b>워크스페이스</b>를 고르라고 하면 개인 연습용을 고릅니다.</p>
         </div>
-        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">노션 정리 완료</button>
+
+        <div class="sub">
+          <h3><span class="k">3-3</span>연결됐는지 확인</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>노션 연결됐어? 내 노션에 있는 페이지 제목 몇 개만 알려줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>내 노션의 페이지 제목이 나오면 성공입니다. 막 가입해서 페이지가 없다면 "없다"는 답도 성공입니다.</p>
+        </div>
+        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">노션 연결 성공</button>
       </section>
 
       <!-- 4 -->
       <section class="step" id="s4" data-step="s4">
-        <div class="step-head"><span class="n">4</span><h2>캔바 연결하고 만들기</h2><span class="time">15분</span></div>
-        <p class="lead">방법은 노션과 같습니다. 이번에는 <b>스스로</b> 해 보세요.</p>
+        <div class="step-head"><span class="n">4</span><h2>노션에 정리하고 함께 쓰기</h2><span class="time">12분</span></div>
+        <p class="lead">내 폴더의 파일을 읽고, 결과를 노션에 바로 씁니다. 웹 AI였다면 파일 올리기 → 답 복사 → 노션에 붙여 넣기를 했을 일입니다.</p>
 
         <div class="sub">
-          <h3><span class="k">4-1</span>꽂고, 로그인하기</h3>
-          <p>에이전트를 <code class="i">/exit</code>로 끄고 PowerShell에서:</p>
-          <div class="cmd"><span class="lbl">PowerShell</span><pre><span data-t="canvaAdd">claude mcp add --transport http canva https://mcp.canva.com/mcp</span></pre><button class="copy" type="button">복사</button></div>
-          <p>로그인: <b data-t="loginC">에이전트를 켜고 /mcp 입력 → canva 고르기 → Authenticate</b></p>
+          <h3><span class="k">4-1</span>폴더 → 노션</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>공문 폴더의 PDF 3개를 읽고, 노션에 'AI 연습장' 페이지를 만들어서 할 일과 마감일을 표로 정리해줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>확인: 노션을 열어 보세요. 왼쪽 목록에 <b>AI 연습장</b> 페이지가 생겼나요? 눌러서 PDF 3개의 할 일과 마감일이 표로 들어 있는지 <b>보기만</b> 하면 됩니다.</p>
         </div>
 
         <div class="sub">
-          <h3><span class="k">4-2</span>폴더 → 캔바</h3>
-          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>공문 폴더의 체험학습 안내 PDF를 읽고, 캔바에서 학부모님께 보낼 안내 카드를 만들어줘.</pre><button class="copy" type="button">복사</button></div>
-          <p>확인: 캔바를 열어 <b>최근 디자인</b>에 새 카드가 있나요? 날짜, 장소, 준비물이 맞게 들어갔는지 <b>내 눈으로</b> 확인합니다.</p>
-          <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>제목을 더 크게 하고, 준비물은 눈에 띄게 바꿔줘.</pre><button class="copy" type="button">복사</button></div>
-        </div>
-
-        <div class="sub">
-          <h3><span class="k">4-3</span>노션 + 캔바 함께</h3>
+          <h3><span class="k">4-2</span>노션 + 캔바 함께</h3>
           <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>노션 'AI 연습장'에 있는 할 일 중 하나를 골라서 캔바로 알림 포스터를 만들어줘.</pre><button class="copy" type="button">복사</button></div>
-          <p>두 서비스를 오가는 일도 한 문장이면 됩니다.</p>
+          <p>에이전트가 노션을 <b>읽고</b>, 그 내용으로 캔바에 <b>만듭니다</b>. 두 서비스를 오가는 일도 한 문장이면 됩니다.</p>
+          <div class="tip"><b>더 해보기</b>: 노션 표에 줄 하나를 <b>직접</b> 추가한 뒤 "노션 'AI 연습장'에서 마감이 제일 빠른 일이 뭐야?"라고 물어보세요. 에이전트가 내가 고친 내용까지 읽습니다.</div>
         </div>
-        <button class="done-btn" type="button" data-done="s4" aria-pressed="false">캔바 디자인 완성</button>
+        <button class="done-btn" type="button" data-done="s4" aria-pressed="false">노션 정리 완료</button>
       </section>
 
       <!-- 5 -->
@@ -175,7 +236,7 @@
           <ul class="plain">
             <li><b>연결하면 서비스 내용도 AI 회사 서버로 갑니다.</b> 에이전트가 읽은 노션 페이지는 내 파일과 마찬가지로 AI에게 전송됩니다.</li>
             <li><b>학생 개인정보가 있는 워크스페이스는 연결하지 않습니다.</b> 그래서 1단계에서 개인 연습용 계정을 권했습니다.</li>
-            <li><b>공식 MCP만 꽂습니다.</b> 주소가 그 회사 이름(<code class="i">notion.com</code>, <code class="i">canva.com</code>)인지 봅니다. 이름 모를 사람이 만든 MCP는 03의 "가짜 라이브러리"과 같은 위험이 있습니다.</li>
+            <li><b>공식 MCP만 연결합니다.</b> 주소가 그 회사 이름(<code class="i">notion.com</code>, <code class="i">canva.com</code>)인지 봅니다. 이름 모를 사람이 만든 MCP는 03의 "가짜 라이브러리"와 같은 위험이 있습니다.</li>
             <li><b>지우기·공유는 꼭 내가 확인합니다.</b> 에이전트가 페이지를 지우거나 공유하려고 하면, 자동 모드여도 한 번 더 읽고 허락하세요.</li>
           </ul>
         </div>
@@ -194,8 +255,8 @@
         <table class="keys">
           <thead><tr><th>하고 싶은 일</th><th>명령</th></tr></thead>
           <tbody>
-            <tr><td>노션 꽂기</td><td data-t="notionAdd">claude mcp add --transport http notion https://mcp.notion.com/mcp</td></tr>
-            <tr><td>캔바 꽂기</td><td data-t="canvaAdd">claude mcp add --transport http canva https://mcp.canva.com/mcp</td></tr>
+            <tr><td>캔바 연결 추가</td><td data-t="canvaAdd">claude mcp add --transport http canva https://mcp.canva.com/mcp</td></tr>
+            <tr><td>노션 연결 추가</td><td data-t="notionAdd">claude mcp add --transport http notion https://mcp.notion.com/mcp</td></tr>
             <tr><td>로그인하고 허용 (노션)</td><td data-t="loginN">에이전트를 켜고 /mcp 입력 → notion 고르기 → Authenticate</td></tr>
             <tr><td>연결 목록</td><td data-t="list">claude mcp list</td></tr>
             <tr><td>연결 끊기</td><td data-t="remove">claude mcp remove notion</td></tr>
@@ -299,7 +360,7 @@
 
   /* ---------- 진행 체크 ---------- */
   const STEPS = ["s0", "s1", "s2", "s3", "s4", "s5"];
-  const KEY = "wab-l4mcp-done";
+  const KEY = "wab-l4mcp-done-v2";
   let done = store.get(KEY, []);
   function paint() {
     $$(".done-btn").forEach(b => b.setAttribute("aria-pressed", done.includes(b.dataset.done) ? "true" : "false"));
