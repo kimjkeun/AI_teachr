@@ -463,3 +463,5 @@ details.alt > p, details.alt > .cmd { margin: 0 16px 14px; }
   .mm-apps { padding: 6px 0 0; }
   .mm-apps li::before { display: none; }
 }
+
+.body h4 { margin: 18px 0 4px; font-size: 15px; font-weight: 700; color: var(--green); }

@@ -59,6 +59,7 @@
 - 도입 영상(40초, 소리 있음, 내레이션 없음): assets/videos/04-intro.mp4. 원본은 research/video-04/ (intro04.html 모션 그래픽, render_video.py 렌더·소리 섞기, make_audio.py 로 ElevenLabs 음악·효과음 생성, 키는 .env 의 ELEVENLABS_API_KEY, .gitignore 처리). 만든 소리는 audio/ 에 보관.
 - 연결 추가는 두 방법 병행: 에이전트에게 공식 주소를 주고 부탁하기 / PowerShell 명령 직접.
 - 검토한 다른 MCP: GitHub(CLI 도구는 PAT 필요, 06은 gh CLI 추천), Vercel(OAuth, 06 배포 확인용), 구글 시트(공식이지만 Cloud 콘솔에서 OAuth 클라이언트를 만들어야 함), HWPX(공식 없음, 라이브러리로 충분), 카카오 PlayMCP(Codex·agy 연결 미확인).
+- 1단계에 "캔바와 노션, 어떤 서비스일까" 접기 상자 2개 추가(2026-12-02). 번외 섹션 `#extra`(구글 스프레드시트 MCP) 추가: 방법1 claude.ai 커넥터(Claude Code에 자동 표시, 기존 시트는 쓰기 거부 가능), 방법2 구글 클라우드 클라이언트 + Antigravity mcp_config.json. 공식 주소 https://sheetsmcp.googleapis.com/mcp/v1. 구글 문서에 Claude Code 항목은 없음. **둘 다 직접 연결해 시험하지 못함**(Cloud 프로젝트·구글 로그인 필요). 방법2는 agy·Codex 공통(구글 클라우드 웹 클라이언트 + JSON 다운로드; API 키·서비스 계정은 안 됨/안내 없음). Codex는 `codex mcp add --url … --oauth-client-id … --oauth-client-secret` 후 `codex mcp login`, 리디렉션 URI는 redirect_uri_mismatch 오류 화면의 값을 콘솔에 추가하는 방식(구글 안내에 없는 조합, 미시험). Grok은 안내 없음.
 - 미확인: 에이전트에게 부탁하는 연결 방법이 Codex·Antigravity에서 되는지, 노션·캔바 실제 연결.
 
 ## 추가 실습 후보 (아직 자료에 안 넣음)
