@@ -84,3 +84,10 @@
 - 05차시(API 장착)의 시연 사례로 쓰기 좋음: 키를 서버 쪽 비밀 저장소에 두는 이유.
 - AI 도우미에 강의자료 요약 연결: assets/ai-context.md(research/chat-ai/build_context.py 가 lessons/*.html 에서 생성, 공통 안내는 research/chat-ai/context-header.md). Apps Script 가 6시간 캐시로 읽어 그 방의 차시만 전달. 강의자료를 고치면 build_context.py 다시 실행 후 push.
 - 채팅방 이름 규칙: 서버는 [0-9a-z]{1,8} 만 받음. 04(MCP) 자료의 방이 lessonmcp(9글자)여서 채팅이 연결 안 되던 문제를 lessonm4 로 고침(2026-11-12). 03 자료의 방은 lesson04.
+
+## 05·06 방향 (2026-12-08)
+- 웹앱은 Next.js로 만든다(.html로 되는 앱은 피함). 데이터는 Supabase 대신 구글 시트 + Apps Script(브라우저 → Next.js 서버 → Apps Script, 주소·암호는 .env.local/Vercel 환경 변수). 배포는 Vercel CLI만(GitHub 없이), GitHub는 더 알아보기로.
+- 학생 참여: 로그인 없이 번호·닉네임 + 입장 코드, 교사 화면만 비밀번호. 학생 작품 갤러리는 뺌(사진 저장 부담).
+- 아이디어 정하기는 강의자료와 별개로 Next.js 설문 웹앱 `webapp/idea/` 로 받음(안내 / 고르기 / 결과판, 예시 카드 4장(수업 퀴즈[실시간형/게임·랭킹형]·성격 테스트·학급·업무 도우미[대표: 담임만 쓰는 출결 체크, 번호만]·수업 아카이브[노트형/디지털 교실형, 과학 실험 포함]) 시안은 components/Mockups.tsx 에 CSS로 그림). 카드를 누르면 실제 앱 수준으로 디자인한 시안(/demo/quiz 퀴즈룸, /demo/attendance 우리반 출석부, /demo/archive 수업 아카이브. 브라우저·휴대폰 틀은 components/Devices.tsx, 가짜 데이터·저장 안 함). 심리·성격 테스트는 외부 예시 https://ink-saju.vercel.app/ 로 연결(새 탭). 새 구글 시트 + 새 Apps Script(`webapp/idea/apps-script/Code.gs`), 설정·배포 방법은 webapp/idea/README.md. 05 시작 때 "이 설문도 같은 구조의 웹앱"이라고 보여 주기.
+- 미확인: Vercel CLI가 .env.local 을 올리지 않는지, 학교 구글 계정에서 "모든 사용자" 배포가 막히는지, GSAP 전면 무료 여부, 나이스 API 키 발급 절차.
+
