@@ -1,14 +1,15 @@
 /**
- * 내 웹앱 정하기 · 구글 시트 저장용 Apps Script
+ * 내 웹 페이지 프로젝트 정하기 · 구글 시트 저장용 Apps Script
  *
  * Next.js 서버(app/api/picks)만 이 스크립트를 부릅니다. 브라우저는 직접 부르지 않습니다.
- * 스크립트 속성 SECRET 과 Next.js 의 APPS_SCRIPT_SECRET 이 같아야 요청을 받습니다.
+ * (선택) 스크립트 속성에 SECRET 을 넣으면, Next.js 의 APPS_SCRIPT_SECRET 과 같은 요청만 받습니다.
+ *        SECRET 을 넣지 않으면 확인 없이 받습니다.
  *
- * 시트 '응답' 열: 시간 | 이름 | 선택 | 앱 이름 | 한 문장
+ * 시트 '응답' 열: 시간 | 이름 | 참고한 예시 | 웹 페이지 이름 | 한 문장
  * 같은 이름으로 다시 제출하면 그 줄을 고칩니다.
  */
 const SHEET_NAME = '응답';
-const HEADER = ['시간', '이름', '선택', '앱 이름', '한 문장'];
+const HEADER = ['시간', '이름', '참고한 예시', '웹 페이지 이름', '한 문장'];
 const CHOICES = ['quiz', 'test', 'admin', 'archive', 'free'];
 
 function doGet() {
@@ -23,7 +24,7 @@ function doPost(e) {
     return out_({ ok: false, error: 'bad_json' });
   }
   const secret = PropertiesService.getScriptProperties().getProperty('SECRET');
-  if (!secret || body.secret !== secret) return out_({ ok: false, error: 'forbidden' });
+  if (secret && body.secret !== secret) return out_({ ok: false, error: 'forbidden' });
 
   if (body.action === 'list') return out_({ ok: true, rows: list_() });
   if (body.action === 'submit') return submit_(body);

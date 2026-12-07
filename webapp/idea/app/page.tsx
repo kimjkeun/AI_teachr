@@ -40,6 +40,7 @@ export default function Home() {
       <section className="step" id="cards">
         <h2><span className="n">3</span>막막하다면, 예시에서 아이디어 얻기</h2>
         <p className="lead">그대로 따라 하지 않아도 돼요. <b>마음에 드는 부분만 가져가서</b> 내 상황에 맞게 바꾸면 됩니다. 그림이나 <b>시안 열어 보기</b>를 누르면 실제처럼 움직이는 시안을 써 볼 수 있어요.</p>
+        <p className="tip"><b>AI는 꼭 넣지 않아도 돼요.</b> 먼저 기본 기능으로 완성하고, 여유가 생기면 카드마다 적힌 <b>✨ AI 기능</b>을 추가 프로젝트로 더해 보세요. 시안에는 AI 기능까지 넣은 모습이 들어 있어요.</p>
         <div className="cards">
           {CARDS.map((c) => (
             <article key={c.id} className={"card" + (c.wide ? " wide" : "")}>
@@ -51,6 +52,12 @@ export default function Home() {
               <p className="feat">{c.features.join(" · ")}</p>
               <p className="ex">예: {c.example}</p>
               {c.aside && <p className="aside">※ {c.aside}</p>}
+              {c.plusAI && (
+                <div className="plus-ai">
+                  <b>✨ 더 해 보기: AI 기능 넣기</b>
+                  <ul>{c.plusAI.map((t) => <li key={t}>{t}</li>)}</ul>
+                </div>
+              )}
               {c.demo ? (c.demo.startsWith("http")
                 ? <a href={c.demo} target="_blank" rel="noopener noreferrer" className="demo-btn">실제 예시 열어 보기 ↗</a>
                 : <Link href={c.demo} className="demo-btn">시안 열어 보기 →</Link>) : <span className="demo-btn off">시안 준비 중</span>}

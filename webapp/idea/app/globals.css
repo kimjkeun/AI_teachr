@@ -257,3 +257,8 @@ input.field { max-width: 320px; }
 .topics b { font-size: 15.5px; }
 .topics p { font-size: 14px; color: var(--muted); }
 .step h2 .opt { font-size: .7em; font-weight: 500; color: var(--muted); }
+
+/* 예시 카드: AI 추가 프로젝트 */
+.plus-ai { background: linear-gradient(135deg, #F4F0FF, #FFF6EC); border: 1px dashed #B9A6F0; border-radius: 12px; padding: 10px 14px; display: grid; gap: 4px; }
+.plus-ai b { font-size: 13.5px; color: #5B3FC4; }
+.plus-ai ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; font-size: 13.5px; color: #3F3A55; }

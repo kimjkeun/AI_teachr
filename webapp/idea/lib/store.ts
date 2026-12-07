@@ -1,6 +1,6 @@
 // 서버에서만 쓰는 저장소. 구글 시트(Apps Script)에 응답을 쓰고 읽습니다.
-// APPS_SCRIPT_URL 과 APPS_SCRIPT_SECRET 은 .env.local(내 PC)이나 Vercel 환경 변수에만 둡니다.
-// 둘 다 비어 있으면 개발용으로 서버 메모리에 잠깐 저장합니다(서버를 끄면 사라짐).
+// APPS_SCRIPT_URL 은 .env.local(내 PC)이나 Vercel 환경 변수에만 둡니다. APPS_SCRIPT_SECRET 은 선택입니다.
+// 주소가 비어 있으면 개발용으로 서버 메모리에 잠깐 저장합니다(서버를 끄면 사라짐).
 import "server-only";
 
 export type Pick = {
@@ -13,7 +13,7 @@ export type Pick = {
 
 const URL_ = process.env.APPS_SCRIPT_URL;
 const SECRET = process.env.APPS_SCRIPT_SECRET;
-export const usingSheet = Boolean(URL_ && SECRET);
+export const usingSheet = Boolean(URL_);
 
 const memory: Pick[] = [];
 
@@ -21,7 +21,7 @@ async function callScript(body: Record<string, unknown>) {
   const res = await fetch(URL_!, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ ...body, secret: SECRET }),
+    body: JSON.stringify(SECRET ? { ...body, secret: SECRET } : body),
     redirect: "follow",
     cache: "no-store",
   });

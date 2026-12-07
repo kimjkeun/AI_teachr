@@ -90,5 +90,6 @@
 - 학생 참여: 로그인 없이 번호·닉네임 + 입장 코드, 교사 화면만 비밀번호. 학생 작품 갤러리는 뺌(사진 저장 부담).
 - 아이디어 정하기는 강의자료와 별개로 Next.js 설문 웹앱 `webapp/idea/` 로 받음(안내 / 고르기 / 결과판, 예시 카드 4장(수업 퀴즈[실시간형/게임·랭킹형]·성격 테스트·학급·업무 도우미[대표: 담임만 쓰는 출결 체크, 번호만]·수업 아카이브[노트형/디지털 교실형, 과학 실험 포함]) 시안은 components/Mockups.tsx 에 CSS로 그림). 카드를 누르면 실제 앱 수준으로 디자인한 시안(/demo/quiz 퀴즈룸, /demo/attendance 우리반 출석부, /demo/archive 수업 아카이브. 브라우저·휴대폰 틀은 components/Devices.tsx, 가짜 데이터·저장 안 함). 심리·성격 테스트는 외부 예시 https://ink-saju.vercel.app/ 로 연결(새 탭). 새 구글 시트 + 새 Apps Script(`webapp/idea/apps-script/Code.gs`), 설정·배포 방법은 webapp/idea/README.md. 05 시작 때 "이 설문도 같은 구조의 웹앱"이라고 보여 주기.
 - (2026-12-08 수정) 목적을 "개인 웹 페이지 프로젝트"로 바꿈(완성 기간은 언급하지 않음). 안내에서 html/웹앱 비교, "기능 2개 이상" 조건, 완성하기 좋은 크기 안내를 빼고, 교과 연계가 아니어도 됨(심리 테스트·여행 등). 제출은 웹 페이지 이름 + 한 문장(필수), 참고한 예시는 선택(기본: 예시 없이 내 아이디어). 결과판은 프로젝트 목록 먼저.
-- 미확인: Vercel CLI가 .env.local 을 올리지 않는지, 학교 구글 계정에서 "모든 사용자" 배포가 막히는지, GSAP 전면 무료 여부, 나이스 API 키 발급 절차.
+- (2026-12-08) Vercel 배포: https://web-project-idea.vercel.app (프로젝트 web-project-idea, 다시 배포는 webapp/idea 에서 `npx vercel deploy --prod`). 시트 주소는 Vercel 환경 변수 APPS_SCRIPT_URL, SECRET은 쓰지 않음(선택 기능으로 둠). `.vercelignore`로 .env 파일 업로드 막음. 예시 카드는 기본 기능은 AI 없이, AI는 카드마다 "✨ 더 해 보기" 추가 프로젝트로.
+- 미확인: 학교 구글 계정에서 "모든 사용자" 배포가 막히는지, GSAP 전면 무료 여부, 나이스 API 키 발급 절차.
 
