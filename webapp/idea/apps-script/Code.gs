@@ -65,7 +65,7 @@ function submit_(body) {
   const choice = clean_(body.choice, 10);
   const appName = clean_(body.appName, 40);
   const sentence = clean_(body.sentence, 200);
-  if (!name || CHOICES.indexOf(choice) < 0 || !sentence) return out_({ ok: false, error: 'bad_input' });
+  if (!name || !appName || CHOICES.indexOf(choice) < 0 || !sentence) return out_({ ok: false, error: 'bad_input' });
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return out_({ ok: false, error: 'busy' });

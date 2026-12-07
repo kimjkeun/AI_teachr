@@ -250,3 +250,10 @@ input.field { max-width: 320px; }
 .dv-screen { flex: 1; min-height: 0; overflow: hidden; position: relative; display: flex; flex-direction: column; }
 .dv-home { position: absolute; bottom: 8px; left: 50%; width: 110px; height: 5px; margin-left: -55px; border-radius: 99px; background: rgba(0, 0, 0, .85); z-index: 3; }
 .dv-phone.dark .dv-home { background: rgba(255, 255, 255, .85); }
+
+/* 안내: 주제 칸 */
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.topics div { background: var(--surface, #fff); border: 1px solid var(--line, #DCD6C8); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px; }
+.topics b { font-size: 15.5px; }
+.topics p { font-size: 14px; color: var(--muted); }
+.step h2 .opt { font-size: .7em; font-weight: 500; color: var(--muted); }

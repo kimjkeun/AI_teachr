@@ -1,4 +1,4 @@
-// 예시 카드 4장 + 자율. 고르기 화면·결과판·안내 화면이 모두 이 목록을 씁니다.
+// 예시 카드 4장 + 내 아이디어(예시 없음). 고르기 화면·결과판·안내 화면이 모두 이 목록을 씁니다.
 export type CardId = "quiz" | "test" | "admin" | "archive" | "free";
 
 export type Way = { title: string; text: string };
@@ -75,9 +75,9 @@ export const CARDS: Card[] = [
 export const FREE: Card = {
   id: "free",
   no: "+",
-  title: "자율",
+  title: "예시 없이 내 아이디어",
   level: "",
-  summary: "평소 \"이런 게 있으면 좋겠다\" 싶던 나만의 웹앱",
+  summary: "예시와 상관없이 내가 만들고 싶은 것",
   features: [],
   example: "",
 };

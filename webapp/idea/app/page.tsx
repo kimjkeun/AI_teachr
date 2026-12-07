@@ -6,46 +6,40 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <p className="meta"><b>05 준비</b> · 수업 전날까지 · 약 10분</p>
-        <h1>내 웹앱 정하기</h1>
-        <p className="goal">05·06 두 번 동안 <span className="mark">Next.js로 나만의 웹앱</span>을 하나 만듭니다. 아래 예시 카드 중 하나를 고르거나 자율로 정해서 제출해 주세요. 다른 선생님들의 선택은 결과판에서 함께 볼 수 있어요.</p>
+        <p className="meta"><b>개인 프로젝트</b> · 정하는 데 약 10분</p>
+        <h1>내 웹 페이지 프로젝트 정하기</h1>
+        <p className="goal"><span className="mark">나만의 웹 페이지</span>를 하나 만들어 봅니다. 이왕 만드는 거, <b>평소에 실제로 쓸 만한 것</b>으로 정해 보세요. 만들고 싶은 것을 적어 제출하면, 다른 선생님들의 아이디어도 결과판에서 함께 볼 수 있어요.</p>
         <div className="cta">
-          <Link className="btn" href="/pick">고르러 가기 →</Link>
+          <Link className="btn" href="/pick">만들고 싶은 것 제출하기 →</Link>
           <Link className="btn ghost" href="/board">결과판 보기</Link>
         </div>
       </section>
 
       <section className="step">
-        <h2><span className="n">1</span>html 파일과 웹앱은 무엇이 다를까</h2>
-        <p className="lead">강의자료 사이트는 <b>.html 파일</b>로 만들어서 보여 주기만 합니다. 이번에는 뒤에서 일하는 <b>서버</b>가 있는 웹앱을 만듭니다.</p>
-        <div className="table-scroll">
-          <table className="keys">
-            <thead><tr><th>할 수 있는 일</th><th>.html 파일</th><th>Next.js 웹앱</th></tr></thead>
-            <tbody>
-              <tr><td>🔑 <b>비밀 키 쓰기</b><br /><small>AI, 나이스 급식·학사일정 같은 바깥 서비스</small></td><td>키가 누구에게나 보임</td><td>서버에 숨겨 두고 씀</td></tr>
-              <tr><td>👥 <b>여러 사람이 같은 데이터 쓰기</b><br /><small>학생이 제출하면 교사가 모아 보기</small></td><td>내 브라우저에만 저장</td><td>구글 시트에 모임</td></tr>
-              <tr><td>📄 <b>파일 올려서 처리하기</b><br /><small>PDF·엑셀을 올리면 정리해 주기</small></td><td>어려움</td><td>서버가 읽고 처리</td></tr>
-              <tr><td>🧭 <b>역할별 화면</b><br /><small>학생용 /join, 교사용 /teacher</small></td><td>파일을 여러 개 따로 관리</td><td>한 앱에서 주소로 나눔</td></tr>
-            </tbody>
-          </table>
+        <h2><span className="n">1</span>무엇을 만들어도 좋아요</h2>
+        <p className="lead">꼭 교과와 연결하지 않아도 됩니다. <b>내가 자주 쓰거나, 있으면 좋겠다고 생각했던 것</b>이면 충분해요.</p>
+        <div className="topics">
+          <div><b>🏫 수업</b><p>수업 퀴즈, 단원 복습 페이지, 수업 자료 모음</p></div>
+          <div><b>📋 학급·업무</b><p>출결 체크, 특별실 예약, 제출물 현황판, 회의록 정리</p></div>
+          <div><b>🔮 재미</b><p>심리 테스트, 성격 유형 테스트, 우리 반 밸런스 게임</p></div>
+          <div><b>✈️ 여행·취미</b><p>여행 일정 플래너, 맛집·여행 지도, 독서·운동 기록장</p></div>
+          <div><b>🏠 나와 가족</b><p>가족 일정 보드, 가계부, 우리 집 레시피 모음</p></div>
+          <div><b>💡 그 밖에</b><p>“이런 게 있으면 좋겠다” 싶던 무엇이든</p></div>
         </div>
-        <p className="tip"><b>그래서 이번 웹앱은</b> 위 네 가지 중 <b>두 가지 이상</b>을 쓰는 앱으로 정합니다. 코드는 에이전트가 씁니다. 선생님은 <b>무엇을 원하는지</b>만 정하면 됩니다.</p>
       </section>
 
       <section className="step">
-        <h2><span className="n">2</span>이런 앱이면 두 번 안에 완성할 수 있어요</h2>
-        <ul className="checks">
-          <li><b>화면은 1~3개</b>. 기능을 욕심내기보다 하나를 제대로.</li>
-          <li><b>로그인 없이</b>. 학생은 번호나 닉네임 + 입장 코드로, 교사 화면만 비밀번호로 잠급니다.</li>
-          <li><b>데이터는 구글 시트에</b>. 여러 사람의 응답·기록은 내 구글 시트에 모입니다.</li>
-          <li><b>학생 실명·성적·연락처는 넣지 않기</b>.</li>
-          <li><b>스마트폰에서도 열리게</b>. 06에서 내 주소를 받아 휴대폰으로 열어 봅니다.</li>
-        </ul>
+        <h2><span className="n">2</span>만들고 싶은 것을 적어 제출해요</h2>
+        <p className="lead">이름과 함께 <b>웹 페이지 이름</b>과 <b>한 문장 설명</b>만 적으면 됩니다. 같은 이름으로 다시 내면 고쳐져요.</p>
+        <div className="prompt"><small>한 문장 틀</small><p>[누가] [언제] 쓰는, [무엇을] 해 주는 웹 페이지</p></div>
+        <p className="small">예: <b>우리 가족 제주 여행 플래너</b> · 가족이 함께 일정·맛집·준비물을 적고 휴대폰으로 같이 보는 여행 계획 페이지</p>
+        <p className="small">예: <b>교사 번아웃 유형 테스트</b> · 동료 선생님들이 쉬는 시간에 12문항에 답하면 내 유형과 회복 팁을 알려 주는 심리 테스트</p>
+        <div className="cta"><Link className="btn" href="/pick">제출하러 가기 →</Link></div>
       </section>
 
       <section className="step" id="cards">
-        <h2><span className="n">3</span>예시 카드 4장</h2>
-        <p className="lead">마음에 드는 카드를 골라 <b>내 교과와 학년에 맞게</b> 바꾸면 됩니다. 그림이나 <b>시안 열어 보기</b>를 누르면 실제처럼 움직이는 시안을 써 볼 수 있어요.</p>
+        <h2><span className="n">3</span>막막하다면, 예시에서 아이디어 얻기</h2>
+        <p className="lead">그대로 따라 하지 않아도 돼요. <b>마음에 드는 부분만 가져가서</b> 내 상황에 맞게 바꾸면 됩니다. 그림이나 <b>시안 열어 보기</b>를 누르면 실제처럼 움직이는 시안을 써 볼 수 있어요.</p>
         <div className="cards">
           {CARDS.map((c) => (
             <article key={c.id} className={"card" + (c.wide ? " wide" : "")}>
@@ -87,11 +81,9 @@ export default function Home() {
       </section>
 
       <section className="step">
-        <h2><span className="n">4</span>자율로 정하고 싶다면</h2>
-        <div className="prompt"><small>빈칸 채우기</small><p>나는 ______ 할 때 ______ 가 번거롭다. 그래서 ______ 해 주는 웹앱을 만들고 싶다.</p></div>
-        <p>떠오르지 않으면 평소 쓰는 AI에게 이렇게 물어보세요.</p>
-        <div className="prompt"><small>아이디어 묻기</small><p>나는 고등학교 ○○ 교사야. 수업이나 업무에서 쓸 웹앱 아이디어 5개 추천해줘. 화면 3개 이하, 로그인 없이, 학생 개인정보 없이 쓸 수 있는 것으로. AI 기능이나 여러 사람이 데이터를 함께 쓰는 기능이 들어가면 좋겠어.</p></div>
-        <p className="tip"><b>체크</b>: 1번 표의 네 가지 중 <b>두 가지 이상</b>이 들어가나요? 하나뿐이라면 기능을 하나 더 붙여 보세요. 예: 할 일 메모장 → 공문 PDF를 올리면 AI가 할 일을 뽑아 주는 할 일 보드.</p>
+        <h2><span className="n">4</span>그래도 떠오르지 않는다면</h2>
+        <p>평소 쓰는 AI에게 이렇게 물어보세요.</p>
+        <div className="prompt"><small>아이디어 묻기</small><p>나는 ○○ 교사이고, 평소에 ______ 에 관심이 많아. 나만의 웹 페이지 아이디어 5개 추천해줘. 휴대폰에서도 쓸 수 있고, 실제로 자주 쓸 만한 것으로.</p></div>
         <div className="cta"><Link className="btn" href="/pick">정했어요, 제출하러 가기 →</Link></div>
       </section>
     </>

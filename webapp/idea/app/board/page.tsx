@@ -38,8 +38,8 @@ function Board() {
     <>
       <section className="hero small">
         <h1>결과판</h1>
-        <p className="goal">지금까지 <b>{total}명</b>의 선생님이 골랐어요. 8초마다 새로 불러옵니다.</p>
-        {me && <p className="thanks">✓ {me} 선생님, 제출했어요. 바꾸고 싶으면 <Link href="/pick">다시 고르기</Link>.</p>}
+        <p className="goal">지금까지 <b>{total}명</b>의 선생님이 만들고 싶은 웹 페이지를 제출했어요. 8초마다 새로 불러옵니다.</p>
+        {me && <p className="thanks">✓ {me} 선생님, 제출했어요. 바꾸고 싶으면 <Link href="/pick">다시 제출하기</Link>.</p>}
       </section>
 
       {error && <p className="error" role="alert">{error}</p>}
@@ -48,7 +48,24 @@ function Board() {
       {rows && (
         <>
           <section className="step">
-            <h2>카드별 선택</h2>
+            <h2>선생님들의 프로젝트</h2>
+            {total === 0 && <p className="lead">아직 제출한 선생님이 없어요. <Link href="/pick">첫 번째로 제출해 보세요.</Link></p>}
+            <div className="ideas">
+              {[...rows].reverse().map((r) => {
+                const c = ALL_CHOICES.find((x) => x.id === r.choice);
+                return (
+                  <article key={r.name} className={"idea" + (r.name === me ? " me" : "")}>
+                    {c && c.id !== "free" && <small className="chip">예시 {c.no} 참고 · {c.title}</small>}
+                    <b>{r.appName || c?.title}</b>
+                    <p>{r.sentence}</p>
+                    <span className="who">{r.name} 선생님</span>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+          <section className="step">
+            <h2>참고한 예시</h2>
             <div className="tally">
               {ALL_CHOICES.map((c) => {
                 const n = rows.filter((r) => r.choice === c.id).length;
@@ -63,22 +80,6 @@ function Board() {
             </div>
           </section>
 
-          <section className="step">
-            <h2>선생님들의 한 문장</h2>
-            {total === 0 && <p className="lead">아직 제출한 선생님이 없어요. <Link href="/pick">첫 번째로 골라 보세요.</Link></p>}
-            <div className="ideas">
-              {ALL_CHOICES.flatMap((c) =>
-                rows.filter((r) => r.choice === c.id).map((r) => (
-                  <article key={r.name} className={"idea" + (r.name === me ? " me" : "")}>
-                    <small className="chip">{c.no === "+" ? "자율" : c.no + ". " + c.title}</small>
-                    <b>{r.choice === "free" ? r.appName : c.title}</b>
-                    <p>{r.sentence}</p>
-                    <span className="who">{r.name} 선생님</span>
-                  </article>
-                ))
-              )}
-            </div>
-          </section>
         </>
       )}
     </>

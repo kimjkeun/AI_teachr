@@ -8,7 +8,7 @@ import { Mockup } from "@/components/Mockups";
 export default function PickPage() {
   const router = useRouter();
   const [name, setName] = useState("");
-  const [choice, setChoice] = useState<CardId | "">("");
+  const [choice, setChoice] = useState<CardId>("free");
   const [appName, setAppName] = useState("");
   const [sentence, setSentence] = useState("");
   const [busy, setBusy] = useState(false);
@@ -18,9 +18,8 @@ export default function PickPage() {
     e.preventDefault();
     setError("");
     if (!name.trim()) return setError("이름을 적어 주세요.");
-    if (!choice) return setError("카드를 하나 골라 주세요.");
-    if (choice === "free" && !appName.trim()) return setError("자율을 골랐다면 앱 이름을 적어 주세요.");
-    if (!sentence.trim()) return setError("한 문장을 적어 주세요.");
+    if (!appName.trim()) return setError("만들고 싶은 웹 페이지 이름을 적어 주세요.");
+    if (!sentence.trim()) return setError("한 문장 설명을 적어 주세요.");
     setBusy(true);
     try {
       const res = await fetch("/api/picks", {
@@ -40,8 +39,8 @@ export default function PickPage() {
   return (
     <form className="pick" onSubmit={submit}>
       <section className="hero small">
-        <h1>내 웹앱 고르기</h1>
-        <p className="goal">세 가지만 적으면 끝입니다. 같은 이름으로 다시 제출하면 내 선택이 바뀝니다.</p>
+        <h1>만들고 싶은 것 제출하기</h1>
+        <p className="goal">만들고 싶은 나만의 웹 페이지를 적어 주세요. 같은 이름으로 다시 제출하면 고쳐집니다.</p>
       </section>
 
       <section className="step">
@@ -50,9 +49,30 @@ export default function PickPage() {
       </section>
 
       <section className="step">
-        <h2><span className="n">2</span>만들고 싶은 웹앱</h2>
-        <div className="choices" role="radiogroup" aria-label="만들고 싶은 웹앱">
-          {ALL_CHOICES.map((c) => (
+        <h2><span className="n">2</span>만들고 싶은 웹 페이지</h2>
+        <label className="lbl">
+          웹 페이지 이름
+          <input className="field" value={appName} onChange={(e) => setAppName(e.target.value)} maxLength={40} placeholder="예: 우리 가족 제주 여행 플래너" />
+        </label>
+        <label className="lbl">
+          누가 언제 쓰는, 무엇을 해 주는 페이지인가요?
+          <textarea
+            className="field"
+            rows={3}
+            value={sentence}
+            onChange={(e) => setSentence(e.target.value)}
+            maxLength={200}
+            placeholder="예: 가족이 함께 일정·맛집·준비물을 적고 휴대폰으로 같이 보는 여행 계획 페이지"
+          />
+        </label>
+        <p className="count">{sentence.length} / 200</p>
+      </section>
+
+      <section className="step">
+        <h2><span className="n">3</span>참고한 예시 <small className="opt">(선택)</small></h2>
+        <p className="lead">예시에서 아이디어를 얻었다면 골라 주세요. 아니면 그대로 두면 됩니다.</p>
+        <div className="choices" role="radiogroup" aria-label="참고한 예시">
+          {[...ALL_CHOICES.filter((c) => c.id === "free"), ...ALL_CHOICES.filter((c) => c.id !== "free")].map((c) => (
             <button
               type="button"
               key={c.id}
@@ -67,30 +87,6 @@ export default function PickPage() {
             </button>
           ))}
         </div>
-      </section>
-
-      <section className="step">
-        <h2><span className="n">3</span>한 문장으로</h2>
-        {choice === "free" && (
-          <label className="lbl">
-            앱 이름
-            <input className="field" value={appName} onChange={(e) => setAppName(e.target.value)} maxLength={40} placeholder="예: 공문 할 일 보드" />
-          </label>
-        )}
-        <label className="lbl">
-          {choice === "free" ? "누가 언제 쓰는, 무엇을 해 주는 웹앱인가요?" : "내 교과·학년에 맞게 어떻게 바꿀지 적어 주세요."}
-          <textarea
-            className="field"
-            rows={3}
-            value={sentence}
-            onChange={(e) => setSentence(e.target.value)}
-            maxLength={200}
-            placeholder={choice === "free"
-              ? "예: 업무 담당 교사가 공문 PDF를 올리면, AI가 할 일과 마감일을 뽑아 표로 모아 주는 웹앱"
-              : "예: 2학년 확률 단원에서 수업 시작 5분 동안 QR로 푸는 개념 확인 퀴즈"}
-          />
-        </label>
-        <p className="count">{sentence.length} / 200</p>
       </section>
 
       {error && <p className="error" role="alert">{error}</p>}

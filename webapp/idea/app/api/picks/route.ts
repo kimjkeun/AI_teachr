@@ -27,9 +27,9 @@ export async function POST(request: Request) {
   const sentence = clean(body.sentence, 200);
 
   if (!name) return Response.json({ ok: false, error: "이름을 적어 주세요." }, { status: 400 });
-  if (!CHOICE_IDS.includes(choice)) return Response.json({ ok: false, error: "카드를 골라 주세요." }, { status: 400 });
-  if (choice === "free" && !appName) return Response.json({ ok: false, error: "자율을 골랐다면 앱 이름을 적어 주세요." }, { status: 400 });
-  if (!sentence) return Response.json({ ok: false, error: "한 문장을 적어 주세요." }, { status: 400 });
+  if (!appName) return Response.json({ ok: false, error: "만들고 싶은 웹 페이지 이름을 적어 주세요." }, { status: 400 });
+  if (!sentence) return Response.json({ ok: false, error: "한 문장 설명을 적어 주세요." }, { status: 400 });
+  if (!CHOICE_IDS.includes(choice)) return Response.json({ ok: false, error: "참고한 예시를 다시 골라 주세요." }, { status: 400 });
 
   try {
     await savePick({ name, choice, appName, sentence });
