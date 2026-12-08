@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 기능 · 배포 · 쇼케이스 | 수요 AI 에이전트 빌더스</title>
+<meta name="description" content="수요 AI 에이전트 빌더스 강의자료 06: 웹앱에 AI 기능을 붙이고 API 키를 .env에 숨긴 뒤, Vercel로 배포해 인터넷 주소를 받고 서로의 웹앱을 써 봅니다.">
+<meta property="og:title" content="AI 기능 · 배포 · 쇼케이스 | 수요 AI 에이전트 빌더스">
+<meta property="og:description" content="웹앱에 AI 기능을 붙이고, Vercel로 배포해 서로의 웹앱을 써 봅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="./">← 강의자료 목록</a>
+    <div class="prog" aria-live="polite"><span id="progText">0 / 4 완료</span><span class="trk"><i id="progBar"></i></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="lesson-hero">
+    <div class="meta"><span><b>강의자료 06</b></span><span>웹앱 만들기 ② · 종강</span><span>약 2시간 30분</span><span>Windows · PowerShell 기준</span><span>개인 구글 계정 · Vercel 계정</span></div>
+    <h1>AI 기능 · 배포 · 쇼케이스</h1>
+    <p class="goal">오늘의 목표: 05에서 만든 웹앱에 <span class="mark">AI 기능</span>을 붙이고(API 키는 .env에 숨기기), <b>배포</b>해서 인터넷 주소를 받은 뒤 서로의 웹앱을 써 봅니다.</p>
+    <div class="takeaways">
+      <span><b>①</b>AI 기능 · API 키 숨기기</span>
+      <span><b>②</b>Vercel로 배포</span>
+      <span><b>③</b>마무리 · 쇼케이스</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="오늘의 순서" id="toc">
+      <a href="#s1"><b><span>1</span></b>AI 기능 붙이기<small>30분</small></a>
+      <a href="#s2"><b><span>2</span></b>웹 배포<small>30분</small></a>
+      <a href="#s3"><b><span>3</span></b>각자 마무리<small>60분</small></a>
+      <a href="#s4"><b><span>4</span></b>쇼케이스<small>30분</small></a>
+      <a href="#keys" class="faq-link"><b>⌘</b>명령 모음<small>표</small></a>
+      <a href="#faq" class="faq-link"><b>?</b>막혔을 때<small>상시</small></a>
+    </nav>
+
+    <main>
+      <!-- 1 -->
+      <section class="step" id="s1" data-step="s1">
+        <div class="step-head"><span class="n">1</span><h2>AI 기능 붙이기</h2><span class="time">30분</span></div>
+        <p class="lead">웹앱에서 AI를 쓰려면 AI 회사의 API를 불러야 하고, 부를 때마다 <b>API 키</b>가 필요합니다. 이 키는 브라우저에 보이면 안 되기 때문에, 서버가 있는 Next.js가 필요합니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">1-0</span>지난 시간 이어서 켜기</h3>
+          <p>먼저 내가 쓰는 도구를 고르세요. 이 페이지의 명령이 그 도구에 맞게 바뀝니다.</p>
+          <div class="tabs pick" role="tablist" id="pick"></div>
+          <div class="cmd"><span class="lbl">PowerShell · 에이전트</span><pre>cd C:\projects\05_web; <span data-t="cont">claude -c</span></pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd"><span class="lbl">새 PowerShell 창 · 개발 서버</span><pre>cd C:\projects\05_web\web; npm run dev</pre><button class="copy" type="button">복사</button></div>
+          <p>새 대화로 시작했다면 먼저 "plan.md를 읽고 지금까지 만든 것을 요약해줘"라고 말합니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-1</span>API 키는 왜 숨겨야 할까</h3>
+          <ul class="plain">
+            <li><b>API 키 = 내 이름으로 쓰는 카드.</b> 남이 알면 내 한도로 AI를 마음껏 씁니다.</li>
+            <li><b>.html 한 장에 넣으면 누구나 봅니다.</b> 브라우저로 가는 파일은 F12(개발자 도구)로 다 열어 볼 수 있습니다.</li>
+            <li><b>웹앱은 서버에 숨깁니다.</b> 키는 <code class="i">.env.local</code> 파일에 두고, AI 호출은 서버에서만 합니다. 브라우저에는 <b>답만</b> 갑니다.</li>
+          </ul>
+          <div class="flow" role="img" aria-label="브라우저가 Next.js 서버에 요청하고, 서버가 숨겨 둔 키로 Gemini를 부른 뒤 답만 돌려줍니다.">
+            <div class="mm-node"><span class="ico">📱</span><b>브라우저</b><small>질문 보내기 · 답 보기</small></div>
+            <i class="mm-arrow" aria-hidden="true">⇄</i>
+            <div class="mm-node agent"><span class="ico">⚙</span><b>Next.js 서버</b><small>🔑 GEMINI_API_KEY<br>(.env.local · 밖으로 안 나감)</small></div>
+            <i class="mm-arrow" aria-hidden="true">⇄</i>
+            <div class="mm-node"><span class="ico">✨</span><b>Gemini</b><small>구글의 AI</small></div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-2</span>Gemini 무료 키 받기</h3>
+          <ol class="plain">
+            <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>Google AI Studio의 API 키 화면</b></a>을 엽니다. <b>개인 구글 계정</b>으로 로그인합니다.</li>
+            <li><b>Create API key</b>(API 키 만들기)를 누르고, 만들어진 키를 복사합니다. 카드 등록은 필요 없습니다.</li>
+          </ol>
+          <div class="tip"><b>키는 채팅방, 카톡, 코드에 붙여 넣지 않습니다.</b> 무료 등급에서는 보낸 내용이 구글의 서비스 개선에 쓰일 수 있으니 <b>학생 개인정보는 보내지 않습니다.</b> 무료 등급은 분당·하루 사용량 한도가 있어서 연습과 수업용으로 알맞습니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-3</span>.env.local에 키 넣기 (내 손으로)</h3>
+          <p>키는 에이전트에게 보내지 말고 <b>내가 직접</b> 파일에 넣습니다. 메모장으로 엽니다.</p>
+          <div class="cmd"><span class="lbl">PowerShell</span><pre>cd C:\projects\05_web\web; notepad .env.local</pre><button class="copy" type="button">복사</button></div>
+          <p>파일이 없다고 하면 "예"를 눌러 새로 만듭니다. 6단계에서 넣은 <code class="i">APPS_SCRIPT_URL</code> 줄 아래에 한 줄을 더하고 저장합니다.</p>
+          <div class="cmd"><span class="lbl">.env.local</span><pre>GEMINI_API_KEY=여기에_복사한_키_붙여넣기</pre><button class="copy" type="button">복사</button></div>
+          <p><code class="i">.env.local</code>은 Next.js가 처음부터 GitHub나 배포에 올리지 않도록 정해 둔 비밀 파일입니다. 바꾼 뒤에는 <b>개발 서버를 껐다 켭니다.</b></p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-4</span>AI 기능 붙이기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>plan.md에 적은 AI 기능을 붙여줘.
+- Gemini API를 쓰고, 키는 .env.local의 GEMINI_API_KEY에 이미 넣어 뒀어. 키 값을 읽어서 보여 주거나 코드에 적지는 마.
+- AI 호출은 Next.js 서버(API 라우트)에서만 하고, 브라우저에는 결과만 보내줘.
+- 모델은 지금 무료로 쓸 수 있는 빠른 Gemini 모델로 골라줘.
+- 답이 늦거나 실패해도 화면이 멈추지 않게 '생각 중…' 표시와 오류 안내를 넣어줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>기획서에 AI 기능을 적지 않았다면, 이런 것을 붙여 볼 수 있습니다.</p>
+          <div class="uses">
+            <div><span class="ico">📝</span><b>정리 · 요약</b><p>수업 메모를 복습용 글로, 긴 글을 세 줄로.</p></div>
+            <div><span class="ico">❓</span><b>문제 만들기</b><p>단원만 적으면 퀴즈 문항 초안을.</p></div>
+            <div><span class="ico">💬</span><b>피드백 · 설명</b><p>답을 보고 맞춤 설명이나 힌트를.</p></div>
+            <div><span class="ico">🔮</span><b>결과 문장</b><p>성격 테스트 결과를 나만의 설명으로.</p></div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-5</span>키가 정말 숨겨졌는지 확인</h3>
+          <p>웹앱에서 AI 기능을 한 번 써 본 뒤 확인합니다.</p>
+          <ol class="plain">
+            <li>브라우저에서 <b>F12</b> → <b>Network</b>(네트워크) 탭을 엽니다.</li>
+            <li>AI 기능을 다시 써 보고, 생긴 요청들을 눌러 봅니다. 내 키(<code class="i">AIza</code>로 시작)가 <b>어디에도 보이지 않으면 성공</b>입니다.</li>
+          </ol>
+          <div class="cmd prompt"><span class="lbl">에이전트에게도 점검받기</span><pre>브라우저로 가는 코드나 요청에 GEMINI_API_KEY가 들어갈 수 있는 곳이 있는지 점검해줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+        <button class="done-btn" type="button" data-done="s1" aria-pressed="false">AI 기능 완성</button>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" id="s2" data-step="s2">
+        <div class="step-head"><span class="n">2</span><h2>웹 배포</h2><span class="time">30분</span></div>
+        <p class="lead">지금 웹앱은 내 PC 안(<code class="i">localhost</code>)에서만 열립니다. <b>배포</b>는 웹앱을 인터넷 서버에 올리고 주소를 받아, 누구나 휴대폰으로 들어올 수 있게 하는 일입니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">2-1</span>localhost와 배포 주소</h3>
+          <div class="compare">
+            <div>
+              <h3>🏠 localhost:3000</h3>
+              <ol>
+                <li>내 PC 안에서만 열림</li>
+                <li>나만 볼 수 있음</li>
+                <li>PC나 개발 서버를 끄면 사라짐</li>
+              </ol>
+              <span class="verdict">만드는 중</span>
+            </div>
+            <div>
+              <h3>🌐 내앱.vercel.app</h3>
+              <ol>
+                <li>인터넷 어디서나 열림</li>
+                <li>주소를 아는 누구나 들어옴</li>
+                <li>24시간 열려 있음</li>
+              </ol>
+              <span class="verdict">모두에게 공개</span>
+            </div>
+          </div>
+          <p><b>Vercel</b>은 Next.js를 만든 회사가 운영하는 배포 서비스입니다. 개인·비상업 용도는 <b>무료(Hobby 플랜)</b>로 쓸 수 있습니다.</p>
+          <div class="tip"><b>원본은 언제나 내 PC입니다.</b> Vercel에 올라가는 것은 배포용 복사본이라 백업이 아닙니다. 고칠 때는 내 PC의 <code class="i">05_web</code>에서 고치고 다시 배포합니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-2</span>로그인은 내가 직접</h3>
+          <p>에이전트 창이 아닌 <b>PowerShell</b>에서 실행합니다. 브라우저가 열리면 이메일, GitHub, Google 중 편한 방법으로 가입하고 로그인합니다.</p>
+          <div class="cmd"><span class="lbl">PowerShell · web 폴더에서</span><pre>cd C:\projects\05_web\web; npx vercel login</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-3</span>배포는 에이전트와 함께</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>이 웹앱(web 폴더)을 Vercel에 배포하고 싶어. 로그인은 내가 해 뒀어.
+- 먼저 .env 파일 같은 비밀 파일이 올라가지 않게 .vercelignore를 만들어줘.
+- .env.local에 있는 환경 변수(APPS_SCRIPT_URL, GEMINI_API_KEY)를 Vercel에도 등록해야 해. 값은 내가 직접 넣을 테니 입력할 명령만 알려줘.
+- 그다음 정식 주소(--prod)로 배포하고 주소를 알려줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>에이전트가 알려 주는 순서는 대략 이렇습니다. 직접 입력해도 됩니다.</p>
+          <ol class="plain">
+            <li><code class="i">npx vercel</code>: 첫 배포. 묻는 것은 대부분 <b>Enter</b>(기본값)로 넘깁니다.</li>
+            <li><code class="i">npx vercel env add GEMINI_API_KEY production</code>: 값을 물으면 키를 붙여 넣습니다. <code class="i">APPS_SCRIPT_URL</code>도 같은 방법으로.</li>
+            <li><code class="i">npx vercel --prod</code>: 환경 변수까지 넣은 상태로 <b>정식 주소</b>에 배포합니다.</li>
+          </ol>
+          <div class="tip"><b>환경 변수는 등록한 뒤에 배포해야 적용됩니다.</b> 배포한 주소에서 AI나 시트 저장이 안 되면 대부분 이 순서 문제입니다. 등록하고 <code class="i">npx vercel --prod</code>를 한 번 더 하면 됩니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-4</span>휴대폰으로 열어 보기</h3>
+          <p>받은 주소(<code class="i">https://○○.vercel.app</code>)를 휴대폰으로 열어 봅니다. 입력, 저장, AI 기능이 모두 되는지 확인합니다.</p>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>배포 주소로 들어가는 QR 코드 이미지를 만들어서 폴더에 저장해줘.</pre><button class="copy" type="button">복사</button></div>
+          <p><b>고친 뒤 다시 배포</b>할 때는 <code class="i">npx vercel --prod</code> 한 줄이면 같은 주소에 반영됩니다.</p>
+        </div>
+
+        <details>
+          <summary>더 알아보기 · GitHub 연결과 내 도메인</summary>
+          <div class="body">
+            <ul class="plain">
+              <li><b>GitHub에 올리기</b>: 코드를 GitHub 저장소에 올리고 Vercel과 연결하면, 고칠 때마다 저장(push)만 해도 자동으로 다시 배포됩니다. 코드 백업도 됩니다. "이 프로젝트를 GitHub에 올리고 Vercel과 연결해줘"라고 물어보세요.</li>
+              <li><b>내 도메인</b>: <code class="i">vercel.app</code> 대신 직접 산 주소(예: <code class="i">myclass.kr</code>)를 연결할 수 있습니다. 도메인은 유료입니다.</li>
+            </ul>
+          </div>
+        </details>
+        <button class="done-btn" type="button" data-done="s2" aria-pressed="false">배포 성공</button>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" id="s3" data-step="s3">
+        <div class="step-head"><span class="n">3</span><h2>각자 마무리</h2><span class="time">60분</span></div>
+        <p class="lead">남은 작업을 각자 마칩니다. 막히면 에이전트에게 먼저 묻고, 그래도 막히면 손을 들거나 채팅방에 남겨 주세요.</p>
+
+        <div class="sub">
+          <h3><span class="k">3-1</span>마무리 체크리스트</h3>
+          <ul class="checks">
+            <li>기획서의 기능이 다 되나요? <small>안 되는 기능은 빼거나 "다음에"로 미뤄도 괜찮습니다</small></li>
+            <li>휴대폰 화면에서 깨지는 곳은 없나요?</li>
+            <li>빈칸으로 제출하거나 이상한 값을 넣으면 안내가 나오나요?</li>
+            <li>저장 · AI가 느릴 때 "저장 중…", "생각 중…"이 보이나요?</li>
+            <li>학생 실명 · 연락처 같은 개인정보가 들어가지 않나요?</li>
+            <li>API 키가 브라우저에 보이지 않나요? <small>1-5 확인</small></li>
+            <li>브라우저 탭 제목과 카톡 공유 미리보기가 내 웹앱에 맞나요?</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-2</span>배포 전 점검받기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>배포 전에 점검해줘. npm run build가 오류 없이 되는지, 휴대폰 화면에서 깨지는 곳은 없는지, 브라우저로 가는 코드에 비밀 키가 없는지 확인하고 고칠 점을 목록으로 알려줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">공유 준비</span><pre>브라우저 탭 제목과 아이콘, 카톡으로 주소를 보냈을 때 보이는 미리보기(제목, 설명, 이미지)를 내 웹앱에 맞게 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-3</span>막혔을 때 묻는 법</h3>
+          <div class="cmd prompt"><span class="lbl">이 틀로 물어보기</span><pre>(무엇을) 하려고 했는데, (무엇이) 나왔어. 원래는 (이렇게) 되기를 바랐어.
+오류 메시지: (화면이나 터미널의 오류를 통째로 붙여 넣기)</pre><button class="copy" type="button">복사</button></div>
+          <p>화면이 이상하면 캡처해서 붙여 넣는 것이 가장 빠릅니다: <b data-t="paste">Alt+V</b></p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-4</span>마지막으로 다시 배포</h3>
+          <div class="cmd"><span class="lbl">PowerShell · web 폴더에서</span><pre>npx vercel --prod</pre><button class="copy" type="button">복사</button></div>
+          <p>배포 주소를 휴대폰으로 다시 열어 고친 내용이 보이는지 확인합니다.</p>
+        </div>
+        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">마무리 완료</button>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" id="s4" data-step="s4">
+        <div class="step-head"><span class="n">4</span><h2>쇼케이스</h2><span class="time">30분</span></div>
+
+        <div class="sub">
+          <h3><span class="k">4-1</span>채팅방에 내 웹앱 올리기</h3>
+          <p>오른쪽 아래 <b>💬 채팅</b>에 이 틀로 올려 주세요.</p>
+          <div class="cmd prompt"><span class="lbl">채팅방에 올리는 틀</span><pre>○○ 선생님 · (웹앱 이름)
+주소: https://○○.vercel.app
+한 줄 소개: (누가, 언제, 무엇에 쓰는지)
+써 볼 때 해 볼 것: (예: 입장 코드 1234로 들어가서 퀴즈 풀어 보기)</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">4-2</span>서로 써 보고 한마디</h3>
+          <ul class="plain">
+            <li>다른 선생님의 주소를 <b>휴대폰으로</b> 열어 직접 써 봅니다.</li>
+            <li>채팅방에 <b>좋았던 점 하나, 바라는 점 하나</b>를 남깁니다.</li>
+            <li>몇 분은 화면을 띄워 <b>만든 이유와 고생한 점</b>을 짧게 소개합니다.</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">4-3</span>연수가 끝난 뒤에도</h3>
+          <ul class="plain">
+            <li><b>계속 고치기</b>: <code class="i">05_web</code>에서 에이전트를 켜고 고친 뒤 <code class="i">npx vercel --prod</code>.</li>
+            <li><b>비용</b>: Vercel Hobby와 Gemini 무료 등급은 개인 연습과 수업에 충분합니다. 사용자가 많아지면 한도를 확인하세요.</li>
+            <li><b>키가 새었다면</b>: AI Studio에서 그 키를 지우고 새로 만든 뒤, <code class="i">.env.local</code>과 Vercel 환경 변수를 바꾸고 다시 배포합니다.</li>
+            <li><b>새 웹앱을 만들 때도</b> 순서는 같습니다: 기획서(plan.md) → 디자인 시안 → Next.js로 만들기 → DB · AI 연결 → 배포.</li>
+          </ul>
+          <div class="tip"><b>여섯 번 동안 함께해 주셔서 감사합니다.</b> 에이전트를 켜고, 길들이고, 라이브러리와 MCP로 일을 맡기고, 마침내 내 웹앱을 세상에 내놓았습니다. 이제 필요한 도구는 직접 지어 쓰실 수 있습니다.</div>
+        </div>
+        <button class="done-btn" type="button" data-done="s4" aria-pressed="false">연수 완주!</button>
+      </section>
+
+      <!-- 명령 모음 -->
+      <section class="step" id="keys">
+        <div class="step-head"><span class="n">⌘</span><h2>명령 모음</h2><span class="time" id="keysTool">Claude</span></div>
+        <table class="keys">
+          <thead><tr><th>하고 싶은 일</th><th>명령</th></tr></thead>
+          <tbody>
+            <tr><td>에이전트 이어서 켜기</td><td data-t="cont">claude -c</td></tr>
+            <tr><td>개발 서버 켜기 (새 PowerShell 창)</td><td>cd C:\projects\05_web\web; npm run dev</td></tr>
+            <tr><td>비밀 파일 열기</td><td>notepad .env.local</td></tr>
+            <tr><td>Vercel 로그인</td><td>npx vercel login</td></tr>
+            <tr><td>첫 배포</td><td>npx vercel</td></tr>
+            <tr><td>환경 변수 등록</td><td>npx vercel env add GEMINI_API_KEY production</td></tr>
+            <tr><td>정식 주소에 배포 · 다시 배포</td><td>npx vercel --prod</td></tr>
+            <tr><td>사진 붙여 넣기</td><td data-t="paste">Alt+V</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ -->
+      <section class="step" id="faq">
+        <div class="step-head"><span class="n">?</span><h2>막혔을 때</h2><span class="time">언제든</span></div>
+        <p>아래에 없으면 <b>오류 메시지를 통째로 복사해서 에이전트에게 붙여 넣으세요.</b></p>
+        <details>
+          <summary>내 PC에서는 되는데 배포 주소에서 AI나 시트 저장이 안 돼요</summary>
+          <div class="body"><p>Vercel에 환경 변수를 등록하지 않았거나, 등록한 뒤 다시 배포하지 않은 경우가 대부분입니다. <code class="i">npx vercel env ls</code>로 목록을 확인하고, 없으면 등록한 뒤 <code class="i">npx vercel --prod</code>를 다시 하세요.</p></div>
+        </details>
+        <details>
+          <summary>배포하다가 빌드 오류(Build failed)가 나요</summary>
+          <div class="body"><p>오류 내용을 통째로 에이전트에게 붙여 넣고 "배포하다가 이 오류가 났어. 고쳐줘"라고 하세요. 내 PC에서 <code class="i">npm run build</code>가 먼저 성공해야 배포도 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>AI 기능이 오류를 내요 (429, 모델을 찾을 수 없음)</summary>
+          <div class="body"><p><b>429</b>는 무료 한도를 잠시 넘었다는 뜻입니다. 1분쯤 뒤 다시 해 보세요. <b>모델을 찾을 수 없다</b>는 오류는 모델 이름이 바뀐 경우라 "지금 쓸 수 있는 Gemini 모델로 바꿔줘"라고 하면 됩니다. 키 오류라면 <code class="i">.env.local</code>의 키 앞뒤에 빈칸이 없는지 보고 개발 서버를 껐다 켭니다.</p></div>
+        </details>
+        <details>
+          <summary>받은 주소를 열었더니 Vercel 로그인을 하래요</summary>
+          <div class="body"><p><code class="i">npx vercel</code>로 만든 <b>미리보기 주소</b>는 나만 볼 수 있게 잠겨 있을 수 있습니다. <code class="i">npx vercel --prod</code>로 받은 <b>정식 주소</b>를 공유하세요.</p></div>
+        </details>
+        <details>
+          <summary>로그인 창이 안 열려요</summary>
+          <div class="body"><p>PowerShell에 보이는 주소(https://…)를 복사해 브라우저에 직접 붙여 넣으세요.</p></div>
+        </details>
+        <details>
+          <summary>API 키를 실수로 채팅방이나 코드에 올렸어요</summary>
+          <div class="body"><p>바로 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio</a>에서 그 키를 지우고 새 키를 만드세요. 새 키를 <code class="i">.env.local</code>과 Vercel 환경 변수에 넣고 다시 배포합니다. 채팅방 글은 강사에게 지워 달라고 하세요.</p></div>
+        </details>
+      </section>
+
+      <nav class="pager" aria-label="자료 이동">
+        <a href="05.html"><small>← 이전 자료</small><b>05. 나만의 웹앱 만들기</b></a>
+        <a class="next" href="./"><small>목록으로 →</small><b>강의자료 전체 보기</b></a>
+      </nav>
+    </main>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  /* ---------- 도구별 명령 (01·02와 같은 선택값 사용) ---------- */
+  const AGY = { cont: "agy -c", paste: "Alt+V" };
+  const TOOLS = [
+    { id: "claude", tab: "Claude", sub: "Claude Code", cont: "claude -c", paste: "Alt+V" },
+    { id: "codex", tab: "ChatGPT", sub: "Codex CLI", cont: "codex resume --last", paste: "사진 파일을 터미널 창에 끌어다 놓기" },
+    { id: "gemini", tab: "Gemini", sub: "Antigravity CLI", ...AGY },
+    { id: "grok", tab: "Grok", sub: "Grok Build", cont: "grok -c", paste: "Alt+V" },
+    { id: "free", tab: "구독 없음", sub: "Antigravity CLI (무료)", ...AGY }
+  ];
+  const pick = $("#pick");
+  TOOLS.forEach(t => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.id = "pick-" + t.id;
+    const s = document.createElement("small"); s.textContent = t.sub;
+    b.append(document.createTextNode(t.tab), s);
+    b.addEventListener("click", () => select(t.id));
+    pick.append(b);
+  });
+  function select(id) {
+    const t = TOOLS.find(x => x.id === id);
+    TOOLS.forEach(x => { const b = $("#pick-" + x.id); b.setAttribute("aria-selected", x.id === id ? "true" : "false"); b.tabIndex = x.id === id ? 0 : -1; });
+    $$("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; });
+    $("#keysTool").textContent = t.tab;
+    store.set("wab-l1-tool", id);
+  }
+  pick.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const ids = TOOLS.map(t => t.id); const cur = ids.indexOf(store.get("wab-l1-tool", ids[0]));
+    const next = ids[(cur + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
+    select(next); $("#pick-" + next).focus();
+  });
+  select(TOOLS.some(t => t.id === store.get("wab-l1-tool")) ? store.get("wab-l1-tool") : "claude");
+
+  /* ---------- 복사 버튼 ---------- */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    const pre = b.parentElement.querySelector("pre"); const text = pre.textContent;
+    const done = (msg) => { b.textContent = msg; b.classList.add("ok"); setTimeout(() => { b.textContent = "복사"; b.classList.remove("ok"); }, 1600); };
+    const selectIt = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done("Ctrl+C"); };
+    try { navigator.clipboard.writeText(text).then(() => done("복사됨 ✓"), selectIt); } catch { selectIt(); }
+  });
+
+  /* ---------- 진행 체크 ---------- */
+  const STEPS = ["s1", "s2", "s3", "s4"];
+  const KEY = "wab-l6web-done-v1";
+  let done = store.get(KEY, []);
+  function paint() {
+    $$(".done-btn").forEach(b => b.setAttribute("aria-pressed", done.includes(b.dataset.done) ? "true" : "false"));
+    $$("#toc a").forEach(a => { const id = a.getAttribute("href").slice(1); a.classList.toggle("done", done.includes(id)); });
+    const n = STEPS.filter(s => done.includes(s)).length;
+    $("#progText").textContent = n + " / " + STEPS.length + " 완료";
+    $("#progBar").style.width = (n / STEPS.length * 100) + "%";
+  }
+  $$(".done-btn").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.done;
+    done = done.includes(id) ? done.filter(x => x !== id) : done.concat(id);
+    store.set(KEY, done); paint();
+  }));
+  paint();
+})();
+</script>
+<script src="../assets/toc.js" defer></script>
+<script src="../assets/chat.js" data-room="m6" defer></script>
+</body>
+</html>

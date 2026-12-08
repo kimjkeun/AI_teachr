@@ -465,3 +465,21 @@ details.alt > p, details.alt > .cmd { margin: 0 16px 14px; }
 }
 
 .body h4 { margin: 18px 0 4px; font-size: 15px; font-weight: 700; color: var(--green); }
+
+/* ---------- 05·06: 웹앱 짓기 ---------- */
+/* 가로 흐름(순서·데이터 흐름). 노드는 04의 .mm-node, 화살표는 .mm-arrow 를 그대로 씀 */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--surface); padding: 18px; }
+.flow > .mm-node { flex: 1 1 130px; }
+.flow > .mm-arrow { align-self: center; }
+.flow .mm-node em { font: 600 11px var(--body); font-style: normal; color: var(--green); }
+.flow .mm-node.agent em { color: var(--board-ink); opacity: .8; }
+@media (max-width: 720px) { .flow { flex-direction: column; } .flow > .mm-node { flex: none; } .flow > .mm-arrow { transform: rotate(90deg); } }
+/* 체크리스트(표시만) */
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li { position: relative; padding: 10px 14px 10px 42px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 15px; }
+.checks li::before { content: ""; position: absolute; left: 14px; top: 12px; width: 16px; height: 16px; border: 2px solid var(--green); border-radius: 4px; }
+.checks li small { display: block; color: var(--muted); font-size: 13.5px; }
+/* 스타일 낱말 */
+.words { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.words li { font-size: 13.5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); }
+main li code.i, main p code.i { overflow-wrap: anywhere; }

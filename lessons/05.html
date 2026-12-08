@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나만의 웹앱 만들기 · 설계부터 구글 시트 연결까지 | 수요 AI 에이전트 빌더스</title>
+<meta name="description" content="수요 AI 에이전트 빌더스 강의자료 05: 기획서와 디자인 시안으로 웹앱을 설계한 뒤 Next.js로 만들고 구글 시트에 데이터를 저장합니다.">
+<meta property="og:title" content="나만의 웹앱 만들기 · 설계부터 구글 시트 연결까지 | 수요 AI 에이전트 빌더스">
+<meta property="og:description" content="간단한 웹은 .html, 복잡한 웹은 Next.js. 기획서 → 디자인 시안 → 만들기 → 구글 시트 DB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="./">← 강의자료 목록</a>
+    <div class="prog" aria-live="polite"><span id="progText">0 / 8 완료</span><span class="trk"><i id="progBar"></i></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="lesson-hero">
+    <div class="meta"><span><b>강의자료 05</b></span><span>웹앱 만들기 ①</span><span>약 2시간 30분</span><span>Windows · PowerShell 기준</span><span>개인 구글 계정</span></div>
+    <h1>나만의 웹앱 만들기 · 설계부터 구글 시트 연결까지</h1>
+    <p class="goal">오늘의 목표: 에이전트와 함께 <b>기획서 → 디자인 시안</b> 순서로 내 웹앱을 <span class="mark">먼저 설계</span>한 뒤, Next.js로 만들어 <b>구글 시트에 데이터를 저장</b>해 봅니다.</p>
+    <div class="takeaways">
+      <span><b>①</b>.html과 Next.js</span>
+      <span><b>②</b>기획서 · 디자인 시안 먼저</span>
+      <span><b>③</b>Next.js로 만들고 구글 시트 연결</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="오늘의 순서" id="toc">
+      <a href="#s0"><b><span>0</span></b>.html과 Next.js<small>15분</small></a>
+      <a href="#s1"><b><span>1</span></b>준비<small>10분</small></a>
+      <a href="#s2"><b><span>2</span></b>의뢰하기 · 기획서<small>20분</small></a>
+      <a href="#s3"><b><span>3</span></b>디자인 시안 받기<small>25분</small></a>
+      <a href="#s4"><b><span>4</span></b>레이아웃 · 버튼 다듬기<small>15분</small></a>
+      <a href="#s5"><b><span>5</span></b>Next.js로 만들기<small>25분</small></a>
+      <a href="#s6"><b><span>6</span></b>구글 시트 DB 연결<small>30분</small></a>
+      <a href="#s7"><b><span>7</span></b>정리 · 06 예고<small>10분</small></a>
+      <a href="#keys" class="faq-link"><b>⌘</b>명령 모음<small>표</small></a>
+      <a href="#faq" class="faq-link"><b>?</b>막혔을 때<small>상시</small></a>
+    </nav>
+
+    <main>
+      <!-- 0 -->
+      <section class="step" id="s0" data-step="s0">
+        <div class="step-head"><span class="n">0</span><h2>.html과 Next.js</h2><span class="time">15분</span></div>
+        <p class="lead">이제는 에이전트에게 <b>"○○ 웹을 만들어줘"</b> 한 마디만 해도 웹이 나옵니다. 배포까지도 AI에게 물어 가며 할 수 있습니다. 그래서 이 자료는 명령을 그대로 따라 치는 설명서가 아니라, 길을 잃지 않게 해 주는 <span class="mark">지도</span>입니다. 길은 에이전트에게 물어 가며 찾으면 됩니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">0-1</span>간단한 웹은 .html, 복잡한 웹은 Next.js</h3>
+          <div class="compare">
+            <div>
+              <h3>📄 .html 파일 한 장</h3>
+              <ol>
+                <li>소개 페이지, 타이머, 계산기, 혼자 푸는 퀴즈</li>
+                <li>파일 하나를 더블클릭하면 열림</li>
+                <li>내 브라우저 안에서만 돌아감</li>
+              </ol>
+              <span class="verdict">간단한 웹은 이것으로 충분합니다</span>
+            </div>
+            <div>
+              <h3>⚙ Next.js 웹앱</h3>
+              <ol>
+                <li><b>AI 기능</b>: 비밀 키를 숨겨 둘 서버가 필요</li>
+                <li><b>데이터베이스(DB)</b>: 여러 사람이 같은 데이터를 저장하고 봄</li>
+                <li><b>로그인</b>: 사람마다 다른 화면과 권한</li>
+                <li><b>여러 라이브러리</b>: 애니메이션, 차트, 지도, QR…</li>
+              </ol>
+              <span class="verdict">복잡한 기능이 붙으면 전문 웹 프레임워크로</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">0-2</span>Next.js는 무엇인가</h3>
+          <p><b>Next.js</b>는 웹앱을 만들 때 쓰는 <b>전문 웹 프레임워크</b>입니다. 프레임워크는 웹앱에 늘 필요한 뼈대와 도구를 미리 갖춰 둔 <b>작업 틀</b>입니다. 화면(사용자가 보는 쪽, 프론트엔드)과 서버(보이지 않는 곳에서 일하는 쪽, 백엔드)를 <b>한 프로젝트 안에서</b> 함께 만들 수 있어서, .html 한 장으로는 못 하는 일을 할 수 있습니다. 전 세계에서 가장 널리 쓰이는 웹 프레임워크 중 하나입니다.</p>
+          <div class="uses">
+            <div><span class="ico">🗂</span><b>화면마다 주소</b><p>폴더를 만들면 <code class="i">/teacher</code>, <code class="i">/result</code> 같은 페이지 주소가 자동으로 생깁니다.</p></div>
+            <div><span class="ico">🔐</span><b>서버에 비밀 숨기기</b><p>API 키, 시트 주소처럼 남이 보면 안 되는 값을 서버에만 둡니다.</p></div>
+            <div><span class="ico">🔌</span><b>DB · AI 연결</b><p>서버 쪽 코드(API 라우트)가 구글 시트나 AI를 대신 불러 줍니다.</p></div>
+            <div><span class="ico">🧩</span><b>라이브러리</b><p>애니메이션, 차트, 지도 같은 부품을 <code class="i">npm install</code>로 붙입니다.</p></div>
+            <div><span class="ico">🚀</span><b>쉬운 배포</b><p>Vercel에 명령 한 줄로 올려 인터넷 주소를 받습니다(06).</p></div>
+            <div><span class="ico">🤖</span><b>에이전트가 잘 앎</b><p>많이 쓰이는 만큼 AI 에이전트가 가장 잘 다루는 도구 중 하나입니다.</p></div>
+          </div>
+          <h4>이번에는 자바스크립트로 만듭니다</h4>
+          <p>웹은 여러 언어로 만들 수 있습니다. 03에서 쓴 <b>파이썬</b>으로도 만들 수 있고(Django, FastAPI 같은 프레임워크), 자바나 PHP로 만든 사이트도 많습니다. 이번에는 <b>자바스크립트</b>로 만듭니다. 웹 브라우저가 원래 알아듣는 언어가 자바스크립트라서, <b>화면과 서버를 한 언어로</b> 만들 수 있기 때문입니다. Next.js가 바로 자바스크립트로 웹앱을 만드는 프레임워크입니다.</p>
+          <div class="analogy" role="table" aria-label="03의 파이썬과 05의 자바스크립트 비교">
+            <div class="an-row an-head" role="row"><span role="columnheader">🐍 03 · 파이썬</span><i aria-hidden="true"></i><span role="columnheader">🟨 05 · 자바스크립트</span></div>
+            <div class="an-row" role="row"><span role="cell">언어: 파이썬</span><i aria-hidden="true">↔</i><span role="cell">언어: <b>자바스크립트</b> (TypeScript)</span></div>
+            <div class="an-row" role="row"><span role="cell">파이썬 실행 프로그램</span><i aria-hidden="true">↔</i><span role="cell"><b>Node.js</b> (PC에서 자바스크립트를 돌리는 엔진)</span></div>
+            <div class="an-row" role="row"><span role="cell">라이브러리: <code class="i">pip install</code></span><i aria-hidden="true">↔</i><span role="cell">라이브러리: <code class="i">npm install</code></span></div>
+            <div class="an-row" role="row"><span role="cell">웹 프레임워크: Django, FastAPI</span><i aria-hidden="true">↔</i><span role="cell">웹 프레임워크: <b>Next.js</b> (React 기반)</span></div>
+          </div>
+          <p><b>TypeScript</b>는 자바스크립트에 "이 값은 숫자, 이 값은 글자"처럼 값의 종류를 적는 규칙을 더한 것입니다. 실수를 미리 잡아 줘서 요즘 Next.js 프로젝트는 대부분 TypeScript로 씁니다. <b>React</b>는 화면을 부품처럼 조립해 만드는 자바스크립트 라이브러리이고, Next.js는 그 위에 페이지 주소, 서버, 배포 기능을 더한 것입니다.</p>
+          <p>코드는 에이전트가 쓰니, 우리는 <b>무엇을 만들지 정하고 결과를 확인</b>하면 됩니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">0-3</span>건물 짓기처럼</h3>
+          <div class="analogy" role="table" aria-label="건물 짓기와 웹앱 만들기 비교">
+            <div class="an-row an-head" role="row"><span role="columnheader">🏗 건물 짓기</span><i aria-hidden="true"></i><span role="columnheader">💻 웹앱 만들기</span></div>
+            <div class="an-row" role="row"><span role="cell">건축주</span><i aria-hidden="true">=</i><span role="cell"><b>나</b></span></div>
+            <div class="an-row" role="row"><span role="cell">건축가</span><i aria-hidden="true">=</i><span role="cell"><b>AI 에이전트</b></span></div>
+            <div class="an-row" role="row"><span role="cell">기획 · 설계</span><i aria-hidden="true">=</i><span role="cell"><b>기획서</b>: 무엇을, 누가, 어떤 기능</span></div>
+            <div class="an-row" role="row"><span role="cell">조감도 · 모형</span><i aria-hidden="true">=</i><span role="cell"><b>디자인 시안</b> (.html)</span></div>
+            <div class="an-row" role="row"><span role="cell">시공</span><i aria-hidden="true">=</i><span role="cell"><b>Next.js로 만들기</b></span></div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">0-4</span>왜 설계부터 할까</h3>
+          <div class="why4">
+            <div><span class="big">벽 허물기</span><p><b>다 지은 뒤에 설계를 고치면 공사가 커집니다.</b> 계획 없이 짓다가 나중에 "로그인도 넣자", "저장도 하자"고 하면 이미 지은 곳을 뜯어고쳐야 합니다.</p></div>
+            <div><span class="big">취향</span><p><b>디자인은 말로 설명하기 어렵습니다.</b> 시안을 여러 개 받아 보고 고르는 편이 훨씬 빠릅니다.</p></div>
+          </div>
+          <div class="flow" role="img" aria-label="오늘의 순서: 기획서, 디자인 시안, 레이아웃 다듬기, 만들기, DB 연결">
+            <div class="mm-node"><span class="ico">📝</span><b>기획서</b><small>무엇을 · 누가 · 어떤 기능</small></div>
+            <i class="mm-arrow" aria-hidden="true">→</i>
+            <div class="mm-node"><span class="ico">🎨</span><b>디자인 시안</b><small>.html로 여러 개 받아 고르기</small></div>
+            <i class="mm-arrow" aria-hidden="true">→</i>
+            <div class="mm-node"><span class="ico">🧭</span><b>레이아웃 다듬기</b><small>눌러 보며 버튼 위치</small></div>
+            <i class="mm-arrow" aria-hidden="true">→</i>
+            <div class="mm-node agent"><span class="ico">⚙</span><b>만들기</b><small>Next.js</small></div>
+            <i class="mm-arrow" aria-hidden="true">→</i>
+            <div class="mm-node agent"><span class="ico">📊</span><b>DB 연결</b><small>구글 시트</small></div>
+          </div>
+          <div class="tip"><b>설계 단계(기획서 · 디자인 시안)가 고치는 비용이 가장 싼 때입니다.</b> 여기서 충분히 바꿔 보고, 마음이 정해지면 만들기 시작합니다.</div>
+        </div>
+
+        <details>
+          <summary>실물 보기 · 어제 아이디어를 낸 설문도 이렇게 지은 웹앱입니다</summary>
+          <div class="body">
+            <p><a href="https://web-project-idea.vercel.app" target="_blank" rel="noopener">web-project-idea.vercel.app</a>은 Next.js로 짓고, 제출 내용을 구글 시트에 저장하고, Vercel로 배포한 웹앱입니다. 오늘과 다음 시간에 선생님들이 만들 구조와 똑같습니다. 코드는 <a href="https://github.com/kimjkeun/AI_teachr/tree/main/webapp/idea" target="_blank" rel="noopener">GitHub의 webapp/idea 폴더</a>에서 볼 수 있습니다.</p>
+          </div>
+        </details>
+        <button class="done-btn" type="button" data-done="s0" aria-pressed="false">이해했어요</button>
+      </section>
+
+      <!-- 1 -->
+      <section class="step" id="s1" data-step="s1">
+        <div class="step-head"><span class="n">1</span><h2>준비</h2><span class="time">10분</span></div>
+        <p class="lead">먼저 내가 쓰는 도구를 고르세요. 이 페이지의 명령이 그 도구에 맞게 바뀝니다.</p>
+        <div class="tabs pick" role="tablist" id="pick"></div>
+
+        <div class="sub">
+          <h3><span class="k">1-1</span>Node.js 확인</h3>
+          <p>Next.js는 <b>Node.js</b> 위에서 돌아갑니다. 03의 파이썬처럼, 웹앱을 돌리는 엔진입니다.</p>
+          <div class="cmd"><span class="lbl">PowerShell · 확인</span><pre>node -v</pre><button class="copy" type="button">복사</button></div>
+          <p><code class="i">v20</code> 이상의 숫자가 나오면 됩니다. 빨간 오류가 나오면 설치합니다.</p>
+          <div class="cmd"><span class="lbl">PowerShell · 설치 (없을 때만)</span><pre>winget install OpenJS.NodeJS.LTS</pre><button class="copy" type="button">복사</button></div>
+          <p>설치가 끝나면 <b>PowerShell을 닫고 새로 연 뒤</b> 다시 <code class="i">node -v</code>로 확인합니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-2</span>작업 폴더 만들고 에이전트 켜기</h3>
+          <div class="cmd"><span class="lbl">PowerShell</span><pre>mkdir C:\projects\05_web -Force; cd C:\projects\05_web; explorer .</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd"><span class="lbl">PowerShell · 에이전트 켜기</span><pre><span data-t="cmd">claude</span></pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-3</span>준비물</h3>
+          <ul class="plain">
+            <li><b>내가 만들 웹앱 한 문장</b>: 설문에 적은 내용입니다. <a href="https://web-project-idea.vercel.app/board" target="_blank" rel="noopener">결과판</a>에서 다시 볼 수 있습니다.</li>
+            <li><b>개인 구글 계정(Gmail)</b>: 6단계에서 구글 시트를 DB로 씁니다. 학교 계정은 공개 배포가 막혀 있을 수 있습니다.</li>
+          </ul>
+        </div>
+        <button class="done-btn" type="button" data-done="s1" aria-pressed="false">준비 완료</button>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" id="s2" data-step="s2">
+        <div class="step-head"><span class="n">2</span><h2>의뢰하기 · 기획서 쓰기</h2><span class="time">20분</span></div>
+        <p class="lead">바로 "만들어줘"라고 하지 않고, <b>무엇을 만들지 기획서부터</b> 에이전트와 함께 씁니다. 02에서 배운 <b>계획 모드</b>를 씁니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">2-1</span>/plan으로 의뢰하기</h3>
+          <p>에이전트 입력창에 <code class="i">/plan</code>을 입력해 계획 모드로 바꿉니다. 계획 모드에서는 에이전트가 파일을 건드리지 않고 <b>계획만</b> 세웁니다. 그다음 괄호 부분을 내 것으로 바꿔서 보냅니다.</p>
+          <div class="cmd"><span class="lbl">에이전트 입력창</span><pre>/plan</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">에이전트에게 · 계획 모드에서</span><pre>웹앱을 하나 만들고 싶어.
+
+- 만들고 싶은 것: (설문에 적은 한 문장)
+- 쓰는 사람: (나 혼자 / 우리 반 학생 / 동료 교사)
+- 기술 스택: Next.js, 구글 시트 + Apps Script를 DB로 사용 (DB가 필요하면)
+
+궁금한 게 있으면 기획서 쓰기 전에 나에게 먼저 질문해줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>에이전트가 질문하면 답해 주세요. 답하면서 내가 원하는 것이 더 또렷해집니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-2</span>기획서에서 꼭 고민할 것</h3>
+          <div class="uses">
+            <div><span class="ico">📦</span><b>DB가 필요한가?</b><p>새로고침해도 남아야 하거나, 여러 사람이 같은 데이터를 보면 필요합니다. 오늘 구글 시트로 붙입니다.</p><small>제출 · 기록 · 랭킹 · 목록</small></div>
+            <div><span class="ico">🔐</span><b>로그인이 필요한가?</b><p>사람마다 다른 데이터를 봐야 할 때입니다. 대부분은 <b>입장 코드</b>나 <b>교사용 비밀번호</b>로 충분합니다.</p><small>오늘은 소개만</small></div>
+            <div><span class="ico">🤖</span><b>AI 기능이 붙는가?</b><p>요약, 피드백, 문제 만들기 같은 기능입니다. 기획서에 "06에서 추가"라고 적어 둡니다.</p><small>06에서 붙임</small></div>
+            <div><span class="ico">🧩</span><b>어떤 라이브러리?</b><p>애니메이션, 차트, 지도, QR 코드처럼 필요한 부품입니다. 모르면 에이전트에게 추천받습니다.</p><small>5단계에서 설치</small></div>
+          </div>
+          <div class="cmd prompt"><span class="lbl">(선택) 에이전트에게 · 라이브러리 물어보기</span><pre>이 웹앱에 쓰면 좋은 라이브러리가 있으면 추천해줘. 각각 무엇에 쓰는지, 믿을 만한지(다운로드 수, 만든 곳)도 알려주고 plan.md에 적어줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">2-3</span>기획서를 파일로 남기기</h3>
+          <p>계획이 마음에 들면 <b>바로 승인하지 말고</b>, 기획서를 파일로만 저장하게 합니다. 계획을 승인하면 에이전트가 곧장 만들기 시작할 수 있습니다.</p>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>좋아. 아직 만들지 말고, 이 내용을 plan.md 파일로만 저장해줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="tip"><b>plan.md는 설계도 원본입니다.</b> 앞으로 무엇을 바꾸든 "plan.md도 고쳐줘"라고 덧붙이면, 다음 시간에 새 대화를 열어도 에이전트가 이 파일을 읽고 이어서 일합니다.</div>
+        </div>
+
+        <details>
+          <summary>더 알아보기 · 로그인과 전문 DB</summary>
+          <div class="body">
+            <p>오늘은 구글 시트를 DB로 쓰지만, 사용자가 많아지거나 로그인이 필요해지면 전문 도구를 붙입니다. 모두 Next.js에 붙일 수 있고, 붙이는 일도 에이전트에게 맡길 수 있습니다.</p>
+            <ul class="plain">
+              <li><b>로그인</b>: 구글 계정으로 로그인(Auth.js, Clerk 같은 도구). 학생 계정을 다루면 학교 개인정보 지침을 먼저 확인합니다.</li>
+              <li><b>전문 DB</b>: Supabase, Firebase 같은 서비스. 데이터가 많고 빠르게 읽고 써야 할 때 씁니다.</li>
+            </ul>
+            <p>처음부터 이걸 고를 필요는 없습니다. 구글 시트로 시작해서 부족해지면 그때 옮겨도 됩니다. 다만 옮기는 작업이 꽤 크니, 기획서 단계에서 미리 생각해 두면 좋습니다.</p>
+          </div>
+        </details>
+        <button class="done-btn" type="button" data-done="s2" aria-pressed="false">기획서 완성</button>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" id="s3" data-step="s3">
+        <div class="step-head"><span class="n">3</span><h2>디자인 시안 받기</h2><span class="time">25분</span></div>
+        <p class="lead">디자인은 취향의 영역입니다. 시안을 여러 개 받아 보고, 에이전트와 피드백을 주고받으며 정합니다. 시안은 Next.js가 아니라 <b>가벼운 .html 파일</b>로 받습니다. 모형은 빨리 만들고 쉽게 버릴 수 있어야 하니까요.</p>
+        <p>이제 계획 모드를 끄고(켤 때와 같은 방법) 진행합니다. 방법은 세 가지이고, 섞어 써도 됩니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">3-1</span>방법 1 · 원하는 스타일을 말로</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>plan.md를 보고 첫 화면 디자인 시안을 3개 만들어줘. 아직 Next.js 말고 .html 파일 하나씩으로.
+시안 A는 따뜻하고 친근한 느낌, B는 깔끔하고 미니멀한 느낌, C는 대담하고 색이 강한 느낌으로.</pre><button class="copy" type="button">복사</button></div>
+          <p>스타일을 말로 표현하기 어렵다면 이런 낱말을 섞어 보세요.</p>
+          <ul class="words">
+            <li>미니멀</li><li>파스텔</li><li>다크 모드</li><li>신문 · 잡지 같은</li><li>손글씨 느낌</li><li>귀여운</li><li>고급스러운</li><li>레트로</li><li>둥근 모서리</li><li>큰 글씨</li><li>여백 많이</li><li>카드형</li><li>학교 칠판 느낌</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-2</span>방법 2 · 레퍼런스(참고 사이트)로</h3>
+          <p>마음에 드는 사이트를 보여 주는 것이 말보다 정확합니다. <a href="https://www.awwwards.com/" target="_blank" rel="noopener"><b>Awwwards</b></a>는 전 세계에서 디자인이 뛰어난 웹사이트를 모아 상을 주는 곳입니다.</p>
+          <div class="cmd prompt"><span class="lbl">에이전트에게 · 내가 고른 사이트로</span><pre>이 사이트의 분위기(색, 글꼴, 여백, 움직임)를 참고해서 내 웹앱 첫 화면 시안을 design-d.html로 만들어줘. 똑같이 베끼지 말고 느낌만 가져와줘.
+참고 사이트: (Awwwards에서 고른 사이트 주소)</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">에이전트에게 · 에이전트가 찾게</span><pre>awwwards.com에 방문해서 내 웹앱과 어울리는 디자인으로 시안을 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>마음에 드는 화면을 캡처해서 붙여 넣어도 됩니다: <b data-t="paste">Alt+V</b></p>
+          <div class="tip"><b>느낌만 가져옵니다.</b> 남의 사이트를 그대로 복제하거나 로고·사진·그림을 가져다 쓰면 저작권 문제가 생깁니다. "베끼지 말고 분위기만"이라고 꼭 덧붙이세요.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-3</span>방법 3 · getdesign.md로</h3>
+          <p><a href="https://getdesign.md" target="_blank" rel="noopener"><b>getdesign.md</b></a>는 유명 웹사이트의 디자인(색, 글꼴, 여백, 버튼 모양)을 글로 정리한 <code class="i">DESIGN.md</code> 파일 모음입니다. 디자인 규칙이 이미 정리되어 있어서, 에이전트가 그 스타일을 일정하게 따라 만듭니다.</p>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>getdesign.md에서 내 웹앱과 어울리는 DESIGN.md를 골라 이 폴더에 받고, 그 스타일로 시안을 만들어줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>직접 고르고 싶다면 사이트에서 마음에 드는 스타일을 찾아 이름을 알려 주거나, PowerShell에서 받을 수도 있습니다.</p>
+          <div class="cmd"><span class="lbl">PowerShell · 작업 폴더에서</span><pre>npx getdesign list</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd"><span class="lbl">PowerShell · 고른 스타일 받기</span><pre>npx getdesign add 스타일이름</pre><button class="copy" type="button">복사</button></div>
+          <div class="tip"><b>스타일만 참고합니다.</b> 브랜드의 로고나 이름은 쓰지 않습니다. 받은 <code class="i">DESIGN.md</code>는 Next.js로 만들 때도 같은 기준으로 씁니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">3-4</span>고르고 고쳐 말하기</h3>
+          <p>시안을 나란히 띄워 보고, 섞거나 고칩니다. <b>무엇을 · 어디를 · 어떻게</b> 바꿀지 말하면 잘 알아듣습니다.</p>
+          <div class="cmd prompt"><span class="lbl">고쳐 말하기 예</span><pre>B 시안으로 갈게. 색은 A처럼 따뜻하게 바꾸고, 맨 위 제목은 더 크게, 버튼은 둥글고 크게 해줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">정해지면</span><pre>정한 디자인의 색, 글꼴, 모서리, 여백을 plan.md에 '디자인 규칙'으로 적어줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+        <button class="done-btn" type="button" data-done="s3" aria-pressed="false">디자인 결정</button>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" id="s4" data-step="s4">
+        <div class="step-head"><span class="n">4</span><h2>레이아웃과 버튼 위치 다듬기</h2><span class="time">15분</span></div>
+        <p class="lead">화면을 어떻게 나누고 이동할지는 에이전트가 plan.md를 보고 알아서 잡아 줍니다. 우리는 <b>눌러 볼 수 있는 시안</b>을 받아서, <b>레이아웃과 버튼 위치</b>만 피드백하면 됩니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">4-1</span>눌러 볼 수 있는 시안 받기</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>정한 디자인으로 모든 화면의 시안을 prototype.html 하나에 만들어줘.
+버튼을 누르면 화면이 넘어가게 해서 실제처럼 눌러 볼 수 있게 하고, 휴대폰 화면에서도 보기 좋게 해줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">4-2</span>눌러 보며 피드백하기</h3>
+          <p>직접 눌러 보면서 이런 점을 봅니다.</p>
+          <ul class="plain">
+            <li><b>가장 중요한 버튼</b>이 눈에 잘 띄나요?</li>
+            <li><b>휴대폰에서</b> 버튼이 엄지가 닿는 곳에 있나요? 글씨와 버튼이 너무 작지 않나요?</li>
+            <li><b>돌아가기</b> 버튼이 늘 보이나요?</li>
+          </ul>
+          <div class="cmd prompt"><span class="lbl">피드백 예</span><pre>결과 화면에 처음으로 돌아가는 버튼이 없어. 그리고 제출 버튼을 화면 아래쪽으로 옮기고 더 크게 해줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd prompt"><span class="lbl">다 정해지면</span><pre>지금 prototype.html의 화면 구성을 plan.md에 반영해줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="tip"><b>여기까지가 설계입니다.</b> 폴더에 <code class="i">plan.md</code>, 디자인 시안들, <code class="i">prototype.html</code>이 생겼습니다. 나와 에이전트가 같은 그림을 보고 있으니, 이제 만들기만 하면 됩니다.</div>
+        </div>
+        <button class="done-btn" type="button" data-done="s4" aria-pressed="false">설계 끝</button>
+      </section>
+
+      <!-- 5 -->
+      <section class="step" id="s5" data-step="s5">
+        <div class="step-head"><span class="n">5</span><h2>Next.js로 만들기</h2><span class="time">25분</span></div>
+        <p class="lead">plan.md와 prototype.html을 에이전트에게 넘기고 만들기 시작합니다. 설치할 것이 많아 시간이 걸리니, 02에서 배운 자동 모드(<b data-t="auto">Shift+Tab을 여러 번 눌러 화면 아래에 auto mode가 보이게</b>)를 켜 두면 편합니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">5-1</span>만들기 시작</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>이제 plan.md와 prototype.html을 그대로 따라 Next.js로 웹앱을 만들어줘.
+- 이 폴더 안에 web 폴더를 만들어서, Next.js(App Router) + TypeScript로. 설치할 때 묻는 건 기본값으로
+- 디자인은 prototype.html과 똑같이
+- 데이터 저장은 아직 하지 말고, 화면과 이동만 먼저
+다 만들면 내가 직접 실행해 보는 방법을 알려줘.</pre><button class="copy" type="button">복사</button></div>
+          <p>처음 설치는 <b>수백 MB를 내려받아 몇 분</b> 걸릴 수 있습니다. 멈춘 것처럼 보여도 기다려 주세요.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">5-2</span>내 PC에서 띄워 보기</h3>
+          <p>PowerShell 창을 <b>하나 더</b> 열어서 실행합니다. 에이전트 창은 그대로 둡니다.</p>
+          <div class="cmd"><span class="lbl">새 PowerShell 창</span><pre>cd C:\projects\05_web\web; npm run dev</pre><button class="copy" type="button">복사</button></div>
+          <p>브라우저에서 <a href="http://localhost:3000" target="_blank" rel="noopener"><code class="i">http://localhost:3000</code></a>을 엽니다. 이 창은 <b>끝나지 않고 계속 돌아가는 것이 정상</b>입니다. 끌 때는 그 창에서 <code class="i">Ctrl+C</code>.</p>
+          <div class="tip"><b>localhost = 내 PC 안에서만 열리는 주소.</b> 나만 볼 수 있고, PC를 끄면 사라집니다. 다른 사람도 들어올 수 있게 인터넷 주소를 받는 일(배포)은 06에서 합니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">5-3</span>고쳐 말하기와 라이브러리</h3>
+          <p>화면을 보며 고쳐 말합니다. 저장하면 브라우저가 알아서 새로 고쳐집니다. 03의 <code class="i">pip install</code>처럼 웹에서는 <code class="i">npm install</code>로 부품(라이브러리)을 설치합니다. 설치도 에이전트가 합니다.</p>
+          <div class="cmd prompt"><span class="lbl">예 · 애니메이션</span><pre>카드가 나타날 때 아래에서 부드럽게 올라오는 애니메이션을 넣어줘. Motion 라이브러리를 써줘.</pre><button class="copy" type="button">복사</button></div>
+          <div class="uses">
+            <div><b>Motion</b><p>부드럽게 나타나고 움직이는 효과</p><small>애니메이션</small></div>
+            <div><b>Recharts</b><p>막대 · 선 · 원 그래프</p><small>차트</small></div>
+            <div><b>qrcode</b><p>주소를 QR 코드로</p><small>QR</small></div>
+            <div><b>Leaflet</b><p>지도에 위치 표시</p><small>지도</small></div>
+            <div><b>Matter.js</b><p>중력 · 충돌 물리 실험</p><small>물리 엔진</small></div>
+          </div>
+          <div class="tip"><b>03의 "가짜 라이브러리" 주의는 웹에서도 같습니다.</b> 이름이 낯설면 "이 라이브러리 믿을 만해? 다운로드 수와 만든 곳을 확인해줘"라고 물어보세요.</div>
+        </div>
+        <button class="done-btn" type="button" data-done="s5" aria-pressed="false">첫 화면 완성</button>
+      </section>
+
+      <!-- 6 -->
+      <section class="step" id="s6" data-step="s6">
+        <div class="step-head"><span class="n">6</span><h2>구글 시트를 DB로 연결</h2><span class="time">30분</span></div>
+        <p class="lead">지금 웹앱은 새로고침하면 입력한 내용이 사라집니다. <b>데이터베이스(DB)</b>를 연결해 데이터를 남기고, 여러 사람이 같은 데이터를 쓰게 합니다. DB는 선생님들께 익숙한 <b>구글 시트</b>로 씁니다.</p>
+
+        <div class="sub">
+          <h3><span class="k">6-1</span>이렇게 연결됩니다</h3>
+          <div class="flow" role="img" aria-label="브라우저가 Next.js 서버를 부르고, 서버가 Apps Script를 거쳐 구글 시트에 저장합니다. Apps Script 주소는 서버에만 있습니다.">
+            <div class="mm-node"><span class="ico">📱</span><b>브라우저</b><small>입력 · 보기</small></div>
+            <i class="mm-arrow" aria-hidden="true">→</i>
+            <div class="mm-node agent"><span class="ico">⚙</span><b>Next.js 서버</b><small>🔑 시트 주소는 여기에만<br>(.env.local)</small></div>
+            <i class="mm-arrow" aria-hidden="true">→</i>
+            <div class="mm-node"><span class="ico">⚙</span><b>Apps Script</b><small>시트의 문지기</small></div>
+            <i class="mm-arrow" aria-hidden="true">→</i>
+            <div class="mm-node"><span class="ico">📊</span><b>구글 시트</b><small>DB · 표로 보임</small></div>
+          </div>
+          <p>브라우저가 시트를 직접 부르지 않고 <b>서버를 거치는 이유</b>: Apps Script 주소를 아는 사람은 누구나 시트에 쓸 수 있습니다. 주소를 서버(<code class="i">.env.local</code>)에만 두면 브라우저에 보이지 않습니다. 이것이 <code class="i">.html</code> 한 장으로는 못 하고 웹앱이라서 되는 일입니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">6-2</span>코드 받기 (에이전트)</h3>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>이제 구글 시트를 DB로 연결하자.
+1) 구글 시트에 붙여 넣을 Apps Script 코드를 apps-script/Code.gs로 만들어줘. 기획서의 '저장할 데이터'에 맞춰 시트 열을 정하고, 여러 사람이 동시에 써도 안전하게 해줘.
+2) 웹앱은 브라우저가 아니라 Next.js 서버(API 라우트)에서만 Apps Script를 부르게 하고, 주소는 .env.local의 APPS_SCRIPT_URL에서 읽게 해줘.
+3) 내가 구글 시트에서 해야 할 일을 순서대로 알려줘.</pre><button class="copy" type="button">복사</button></div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">6-3</span>구글 시트에서 할 일 (내 손으로)</h3>
+          <p>이 부분은 구글 화면에서 <b>직접 눌러야</b> 합니다. 에이전트가 알려 주는 순서와 아래를 함께 보세요.</p>
+          <ol class="plain">
+            <li><b>개인 Gmail</b>로 구글 시트를 새로 만들고 이름을 붙입니다.</li>
+            <li>메뉴 <b>확장 프로그램 → Apps Script</b>를 엽니다. 들어 있는 코드를 지우고 <code class="i">Code.gs</code> 내용을 통째로 붙여 넣고 저장합니다.</li>
+            <li><b>배포 → 새 배포 → 유형: 웹 앱</b>. 실행 사용자는 <b>나</b>, 액세스 권한은 <b>모든 사용자</b>로 하고 배포합니다.</li>
+            <li>권한 허용 화면에서 "확인되지 않은 앱"이 나오면 <b>고급 → (프로젝트 이름)으로 이동 → 허용</b>. 내가 만든 코드라서 나오는 경고입니다.</li>
+            <li>받은 <b>웹 앱 주소</b>(<code class="i">https://script.google.com/macros/s/…/exec</code>)를 복사해 에이전트에게 줍니다.</li>
+          </ol>
+          <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>Apps Script 웹 앱 주소는 이거야. .env.local에 넣고, 개발 서버를 다시 켜는 방법을 알려줘.
+(웹 앱 주소 붙여 넣기)</pre><button class="copy" type="button">복사</button></div>
+          <p><code class="i">.env.local</code>을 바꾸면 <b>개발 서버를 껐다 켜야</b>(<code class="i">Ctrl+C</code> → <code class="i">npm run dev</code>) 새 값을 읽습니다.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">6-4</span>저장 확인</h3>
+          <p>웹앱에서 무언가 입력하고 저장한 뒤, <b>구글 시트에 줄이 생겼는지</b> 봅니다. 시트에서 값을 고치고 웹앱을 새로고침하면 바뀐 값이 보이는지도 확인합니다.</p>
+          <div class="cmd prompt"><span class="lbl">안 되면</span><pre>웹에서 저장했는데 시트에 안 들어가. 원인을 찾아서 고쳐줘. (화면에 나온 오류가 있으면 그대로 붙여 넣기)</pre><button class="copy" type="button">복사</button></div>
+          <div class="tip"><b>Apps Script 코드를 고쳤다면</b> "새 배포"가 아니라 <b>배포 → 배포 관리 → 연필 → 버전: 새 버전 → 배포</b>로 올려야 주소가 바뀌지 않습니다. 올린 직후 1~2분은 예전 버전이 응답할 수 있습니다.</div>
+        </div>
+        <button class="done-btn" type="button" data-done="s6" aria-pressed="false">시트에 저장 성공</button>
+      </section>
+
+      <!-- 7 -->
+      <section class="step" id="s7" data-step="s7">
+        <div class="step-head"><span class="n">7</span><h2>정리 · 06 예고</h2><span class="time">10분</span></div>
+
+        <div class="sub">
+          <h3><span class="k">7-1</span>오늘 만든 것</h3>
+          <ul class="checks">
+            <li>plan.md <small>무엇을 · 누가 · 어떤 기능 · 라이브러리 · 디자인 규칙 · 화면 구성</small></li>
+            <li>디자인 시안과 prototype.html <small>모형은 버리지 말고 두세요. 나중에 비교할 때 씁니다</small></li>
+            <li>Next.js 웹앱(web 폴더) <small>localhost:3000에서 열림</small></li>
+            <li>구글 시트 DB <small>웹에서 저장하면 시트에 줄이 생김</small></li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">7-2</span>다음 시간까지, 그리고 이어 하기</h3>
+          <ul class="plain">
+            <li><b>이어서 만들어도 좋습니다.</b> <code class="i">C:\projects\05_web</code>에서 에이전트를 이어서 켜면 됩니다: <code class="i" data-t="cont">claude -c</code></li>
+            <li><b>새 대화로 시작해도</b> "plan.md를 읽고 이어서 작업하자"라고 하면 됩니다.</li>
+            <li><b>백업</b>: <code class="i">05_web</code> 폴더를 USB나 클라우드 드라이브에 복사해 두세요. 학교 PC는 초기화될 수 있습니다.</li>
+          </ul>
+          <div class="tip"><b>06 예고 (약 2시간 30분)</b>: ① AI 기능 붙이기(API 키를 .env에 숨기기) ② 배포해서 인터넷 주소 받기 ③ 각자 마무리 ④ 쇼케이스. 기획서에 "06에서 추가"라고 적어 둔 AI 기능을 그때 붙입니다.</div>
+          <p>오른쪽 아래 <b>💬 채팅</b>에 오늘 만든 웹앱을 한 줄로 남겨 주세요. 막힌 점을 적어도 좋습니다.</p>
+        </div>
+        <button class="done-btn" type="button" data-done="s7" aria-pressed="false">오늘 실습 완료!</button>
+      </section>
+
+      <!-- 명령 모음 -->
+      <section class="step" id="keys">
+        <div class="step-head"><span class="n">⌘</span><h2>명령 모음</h2><span class="time" id="keysTool">Claude</span></div>
+        <table class="keys">
+          <thead><tr><th>하고 싶은 일</th><th>명령</th></tr></thead>
+          <tbody>
+            <tr><td>Node.js 확인</td><td>node -v</td></tr>
+            <tr><td>Node.js 설치</td><td>winget install OpenJS.NodeJS.LTS</td></tr>
+            <tr><td>계획 모드</td><td data-t="plan">Shift+Tab</td></tr>
+            <tr><td>자동 모드</td><td data-t="auto">Shift+Tab</td></tr>
+            <tr><td>사진 붙여 넣기</td><td data-t="paste">Alt+V</td></tr>
+            <tr><td>개발 서버 켜기 (새 PowerShell 창)</td><td>cd C:\projects\05_web\web; npm run dev</td></tr>
+            <tr><td>개발 서버 끄기</td><td>그 창에서 Ctrl+C</td></tr>
+            <tr><td>내 PC에서 열기</td><td>http://localhost:3000</td></tr>
+            <tr><td>에이전트 이어서 켜기</td><td data-t="cont">claude -c</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- FAQ -->
+      <section class="step" id="faq">
+        <div class="step-head"><span class="n">?</span><h2>막혔을 때</h2><span class="time">언제든</span></div>
+        <p>아래에 없으면 <b>오류 메시지를 통째로 복사해서 에이전트에게 붙여 넣으세요.</b> "무엇을 하다가, 무엇이 나왔고, 원래 무엇을 기대했는지"를 함께 말하면 가장 빨리 풀립니다.</p>
+        <details>
+          <summary>node(또는 npm)를 찾을 수 없다고 나와요</summary>
+          <div class="body"><p>Node.js를 설치한 뒤 <b>PowerShell을 닫고 새로 열어야</b> 인식됩니다. 그래도 안 되면 PC를 다시 시작해 보세요.</p></div>
+        </details>
+        <details>
+          <summary>계획을 승인했더니 바로 만들기 시작했어요</summary>
+          <div class="body"><p>멈추고 되돌리면 됩니다: <b data-t="rewind">Esc 두 번 (또는 /rewind)</b>. 그다음 "아직 만들지 말고 plan.md로만 저장해줘"라고 다시 말합니다.</p></div>
+        </details>
+        <details>
+          <summary>설치가 너무 오래 걸리거나 멈춘 것 같아요</summary>
+          <div class="body"><p>처음 Next.js 설치는 몇 분 걸립니다. 5분이 넘도록 아무 변화가 없으면 <code class="i">Ctrl+C</code>로 멈추고 "설치가 멈췄어. 다시 해줘"라고 하세요. 학교 인터넷이 느린 시간대일 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>localhost:3000이 열리지 않아요</summary>
+          <div class="body"><p>① <code class="i">npm run dev</code>를 켠 창이 <b>열려 있는지</b> 보세요. 창을 닫으면 서버도 꺼집니다. ② 창에 <code class="i">3001</code> 같은 다른 번호가 보이면 그 주소로 여세요(3000번을 다른 프로그램이 쓰는 중). ③ <code class="i">web</code> 폴더 안에서 실행했는지 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>시안이 다 비슷하거나 마음에 안 들어요</summary>
+          <div class="body"><p>더 구체적으로 다르게 주문하세요. "A는 다크 모드, B는 신문처럼 글자 중심, C는 카드가 크게"처럼요. 레퍼런스 사이트를 주거나 화면을 캡처해 붙여 넣으면 훨씬 정확해집니다.</p></div>
+        </details>
+        <details>
+          <summary>Apps Script 권한 화면에서 "안전하지 않음" 경고가 나와요</summary>
+          <div class="body"><p>내가 만든 코드라 구글이 검사하지 않았다는 뜻입니다. <b>고급 → (프로젝트 이름)으로 이동 → 허용</b>을 누르세요. 다른 사람이 준 코드라면 무엇을 하는 코드인지 에이전트에게 먼저 설명받으세요.</p></div>
+        </details>
+        <details>
+          <summary>시트에 저장이 안 돼요</summary>
+          <div class="body"><p>① 배포의 액세스 권한이 <b>모든 사용자</b>인지 ② <code class="i">.env.local</code>에 주소를 넣은 뒤 <b>개발 서버를 껐다 켰는지</b> ③ 코드를 고친 뒤 <b>새 버전으로 배포</b>했는지 보세요. 방금 배포했다면 1~2분 기다렸다가 다시 해 봅니다.</p></div>
+        </details>
+        <details>
+          <summary>학교 구글 계정으로는 "모든 사용자" 배포가 안 돼요</summary>
+          <div class="body"><p>학교 계정은 관리자가 외부 공개를 막아 둔 경우가 많습니다. 개인 Gmail 계정으로 시트를 만드세요.</p></div>
+        </details>
+      </section>
+
+      <nav class="pager" aria-label="자료 이동">
+        <a href="04.html"><small>← 이전 자료</small><b>04. MCP로 노션·캔바 연결하기</b></a>
+        <a class="next" href="06.html"><small>다음 자료 →</small><b>06. AI 기능 · 배포 · 쇼케이스</b></a>
+      </nav>
+    </main>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  /* ---------- 도구별 명령 (01·02와 같은 선택값 사용) ---------- */
+  const AGY = { cmd: "agy", cont: "agy -c", rewind: "/rewind", paste: "Alt+V",
+    plan: "Shift+Tab을 눌러 plan이 보이게 (또는 /plan)",
+    auto: "Shift+Tab을 여러 번 눌러 Auto mode가 보이게" };
+  const TOOLS = [
+    { id: "claude", tab: "Claude", sub: "Claude Code", cmd: "claude", cont: "claude -c", rewind: "Esc 두 번 (또는 /rewind)",
+      paste: "Alt+V", plan: "Shift+Tab을 눌러 화면 아래에 plan mode가 보이게",
+      auto: "Shift+Tab을 여러 번 눌러 화면 아래에 auto mode가 보이게" },
+    { id: "codex", tab: "ChatGPT", sub: "Codex CLI", cmd: "codex", cont: "codex resume --last", rewind: "Esc 두 번 (이전 메시지 고치기)",
+      paste: "사진 파일을 터미널 창에 끌어다 놓기", plan: "/plan 입력",
+      auto: "/permissions 입력 → Approve for me 고르기" },
+    { id: "gemini", tab: "Gemini", sub: "Antigravity CLI", ...AGY },
+    { id: "grok", tab: "Grok", sub: "Grok Build", cmd: "grok", cont: "grok -c", rewind: "Esc 두 번 (또는 /rewind)",
+      paste: "Alt+V", plan: "Shift+Tab을 눌러 plan이 보이게 (또는 /plan)",
+      auto: "Shift+Tab을 눌러 Auto-review가 보이게 (Always-approve까지 가지 않기)" },
+    { id: "free", tab: "구독 없음", sub: "Antigravity CLI (무료)", ...AGY }
+  ];
+  const pick = $("#pick");
+  TOOLS.forEach(t => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.id = "pick-" + t.id;
+    const s = document.createElement("small"); s.textContent = t.sub;
+    b.append(document.createTextNode(t.tab), s);
+    b.addEventListener("click", () => select(t.id));
+    pick.append(b);
+  });
+  function select(id) {
+    const t = TOOLS.find(x => x.id === id);
+    TOOLS.forEach(x => { const b = $("#pick-" + x.id); b.setAttribute("aria-selected", x.id === id ? "true" : "false"); b.tabIndex = x.id === id ? 0 : -1; });
+    $$("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; });
+    $("#keysTool").textContent = t.tab;
+    store.set("wab-l1-tool", id);
+  }
+  pick.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const ids = TOOLS.map(t => t.id); const cur = ids.indexOf(store.get("wab-l1-tool", ids[0]));
+    const next = ids[(cur + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
+    select(next); $("#pick-" + next).focus();
+  });
+  select(TOOLS.some(t => t.id === store.get("wab-l1-tool")) ? store.get("wab-l1-tool") : "claude");
+
+  /* ---------- 복사 버튼 ---------- */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    const pre = b.parentElement.querySelector("pre"); const text = pre.textContent;
+    const done = (msg) => { b.textContent = msg; b.classList.add("ok"); setTimeout(() => { b.textContent = "복사"; b.classList.remove("ok"); }, 1600); };
+    const selectIt = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done("Ctrl+C"); };
+    try { navigator.clipboard.writeText(text).then(() => done("복사됨 ✓"), selectIt); } catch { selectIt(); }
+  });
+
+  /* ---------- 진행 체크 ---------- */
+  const STEPS = ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7"];
+  const KEY = "wab-l5web-done-v1";
+  let done = store.get(KEY, []);
+  function paint() {
+    $$(".done-btn").forEach(b => b.setAttribute("aria-pressed", done.includes(b.dataset.done) ? "true" : "false"));
+    $$("#toc a").forEach(a => { const id = a.getAttribute("href").slice(1); a.classList.toggle("done", done.includes(id)); });
+    const n = STEPS.filter(s => done.includes(s)).length;
+    $("#progText").textContent = n + " / " + STEPS.length + " 완료";
+    $("#progBar").style.width = (n / STEPS.length * 100) + "%";
+  }
+  $$(".done-btn").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.done;
+    done = done.includes(id) ? done.filter(x => x !== id) : done.concat(id);
+    store.set(KEY, done); paint();
+  }));
+  paint();
+})();
+</script>
+<script src="../assets/toc.js" defer></script>
+<script src="../assets/chat.js" data-room="m5" defer></script>
+</body>
+</html>

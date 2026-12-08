@@ -1,4 +1,4 @@
-"""강의자료(lessons/01~04.html)에서 채팅 AI 도우미가 참고할 요약 파일 assets/ai-context.md 를 만듭니다.
+"""강의자료(lessons/01~06.html)에서 채팅 AI 도우미가 참고할 요약 파일 assets/ai-context.md 를 만듭니다.
 
 실행:  python research/chat-ai/build_context.py        (저장소 맨 위 폴더에서)
 - 공통 설명은 research/chat-ai/context-header.md 를 손으로 고칩니다.
@@ -15,6 +15,8 @@ LESSONS = [  # (번호, 파일, 채팅방 이름)
     ("02", "lessons/02.html", "lesson02"),
     ("03", "lessons/03.html", "lesson04"),     # 03 자료의 채팅방은 예전 기록 보존을 위해 04 를 씀
     ("04", "lessons/04.html", "lessonm4"),
+    ("05", "lessons/05.html", "lessonm5"),
+    ("06", "lessons/06.html", "lessonm6"),
 ]
 MAX_CHARS = 8000   # 한 차시 요약의 상한(글자). 넘으면 설명 문장을 줄입니다.
 

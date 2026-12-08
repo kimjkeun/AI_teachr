@@ -102,7 +102,7 @@ const AI_SYSTEM = '당신은 교사 연수 채팅방의 도우미입니다. 한�
 // 강의자료 요약(assets/ai-context.md)을 사이트에서 읽어 와서, 이 방의 차시에 맞는 부분만 AI 에게 함께 알려 줍니다.
 // 요약은 6시간 동안 저장해 두므로 질문마다 내려받지 않습니다. 읽지 못하면 요약 없이 일반 안내만으로 답합니다.
 const AI_CONTEXT_URL = 'https://kimjkeun.github.io/AI_teachr/assets/ai-context.md';
-const AI_ROOM_LESSON = { lesson01: '01', lesson02: '02', lesson04: '03', lessonm4: '04' }; // 03 자료의 채팅방 이름은 예전 기록 때문에 lesson04
+const AI_ROOM_LESSON = { lesson01: '01', lesson02: '02', lesson04: '03', lessonm4: '04', lessonm5: '05', lessonm6: '06' }; // 03 자료의 채팅방 이름은 예전 기록 때문에 lesson04
 function aiContextAll_() {
   const cache = CacheService.getScriptCache();
   const hit = cache.get('aictx');
