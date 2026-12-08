@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>05 도입 영상 · 모션 그래픽</title>
+<style>
+:root { --paper:#F3F5F0; --surface:#fff; --ink:#14211A; --muted:#56665C; --line:#D3DCD3; --accent:#F4C21B; --green:#1F5E46; --board:#183A2D; --board-ink:#E8EFE3; --board-dim:#8FB3A1; --danger:#B3402A;
+  --body:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; --mono:"Consolas","Malgun Gothic",monospace; --emoji:"Segoe UI Emoji","Apple Color Emoji",sans-serif; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); }
+body { position:relative; font-family:var(--body); color:var(--ink); word-break:keep-all;
+  background-image:linear-gradient(rgba(31,94,70,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,94,70,.07) 1px,transparent 1px); background-size:40px 40px; }
+.abs { position:absolute; }
+.scene { position:absolute; inset:0; opacity:0; }
+.tag { position:absolute; left:80px; top:56px; font:600 28px var(--mono); color:var(--muted); letter-spacing:.04em; }
+.tag b { color:var(--green); }
+.em { font-family:var(--emoji); }
+.hl { background:linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 94%, transparent 94%) no-repeat; background-size:0% 100%; }
+.cursor { display:inline-block; width:20px; height:44px; background:var(--accent); vertical-align:-8px; margin-left:4px; }
+#bar { position:absolute; left:0; bottom:0; height:10px; width:0; background:var(--green); }
+#bar2 { position:absolute; left:0; bottom:0; height:10px; width:100%; background:rgba(31,94,70,.12); }
+#fade { position:absolute; inset:0; background:var(--paper); opacity:0; pointer-events:none; }
+.cap { left:0; right:0; text-align:center; font-size:52px; font-weight:800; }
+.cap span { background:linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 94%, transparent 94%); padding:0 .1em; }
+
+/* S1 */
+#s1 .center { position:absolute; left:0; right:0; top:320px; text-align:center; }
+#s1 h1 { font-size:190px; font-weight:900; line-height:1.1; letter-spacing:-.02em; white-space:nowrap; }
+#s1 h1 span.ch { display:inline-block; }
+#s1 p { font-size:50px; color:var(--muted); margin-top:38px; font-weight:500; }
+#s1 .chip { display:inline-block; font:600 32px var(--mono); color:var(--green); border:3px solid var(--green); padding:10px 26px; border-radius:999px; margin-bottom:44px; background:var(--surface); }
+
+/* S2 .html vs Next.js */
+#s2cap { top:110px; }
+.card { top:270px; width:720px; height:560px; background:var(--surface); border:4px solid var(--ink); border-radius:32px; box-shadow:0 26px 50px rgba(20,33,26,.16); padding:34px 40px; }
+.card h3 { font-size:54px; font-weight:900; display:flex; align-items:center; gap:18px; }
+.card h3 .em { font-size:60px; }
+.card .sub { font-size:32px; color:var(--muted); margin-top:8px; font-weight:600; }
+#cHtml { left:170px; }
+#cNext { left:1030px; background:var(--board); color:var(--board-ink); border-color:var(--board); }
+#cNext .sub { color:var(--board-dim); }
+#timer { margin:44px auto 0; width:420px; height:260px; border:4px dashed var(--line); border-radius:24px; text-align:center; padding-top:34px; }
+#timer b { display:block; font:900 110px/1 var(--mono); }
+#timer i { display:inline-block; margin-top:22px; font:800 32px var(--body); font-style:normal; background:var(--accent); padding:8px 30px; border-radius:999px; }
+.feat { width:300px; height:150px; background:rgba(255,255,255,.08); border:3px solid var(--board-dim); border-radius:24px; text-align:center; padding-top:18px; }
+.feat .em { font-size:58px; line-height:1; display:block; }
+.feat b { display:block; font-size:36px; font-weight:800; margin-top:10px; }
+.feat.on { border-color:var(--accent); background:rgba(244,194,27,.14); }
+
+/* S3 /plan */
+#term { left:140px; top:200px; width:1020px; height:600px; background:var(--board); border-radius:28px; box-shadow:0 30px 70px rgba(20,33,26,.28); padding:30px 44px; font:600 42px/1.6 var(--body); color:var(--board-ink); overflow:hidden; }
+#term .dots { position:absolute; left:34px; top:20px; }
+#term .dots i { display:inline-block; width:18px; height:18px; border-radius:50%; margin-right:10px; background:#7a9a8a; }
+#term .lines { margin-top:40px; white-space:pre-wrap; }
+#term .p { color:var(--board-dim); font-family:var(--mono); font-size:32px; }
+#term .cmdk { color:var(--accent); font-family:var(--mono); }
+#term .q { color:#F7D774; }
+#term .ok { color:#7CE0A6; }
+#doc { left:1250px; top:220px; width:540px; height:560px; background:var(--surface); border:4px solid var(--ink); border-radius:28px; box-shadow:0 26px 50px rgba(20,33,26,.18); padding:34px 38px; }
+#doc h4 { font:800 44px var(--mono); display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+.drow { display:flex; gap:16px; align-items:center; font-size:34px; font-weight:700; border-top:2px solid var(--line); padding:16px 0; }
+.drow span:first-child { color:var(--muted); width:150px; font-size:30px; white-space:nowrap; }
+.drow em { margin-left:auto; font-style:normal; color:var(--green); font-weight:900; }
+#docok { left:1360px; top:170px; background:var(--green); color:#fff; font:800 38px var(--body); padding:14px 30px; border-radius:999px; }
+#s3cap { top:880px; }
+
+/* S4 시안 */
+#ask { left:140px; top:140px; width:1640px; height:120px; background:var(--surface); border:4px solid var(--ink); border-radius:30px; padding:0 44px; display:flex; align-items:center; gap:28px; font-size:50px; font-weight:800; }
+#ask small { font:600 28px var(--mono); color:var(--muted); white-space:nowrap; }
+.mock { top:320px; width:500px; height:520px; border-radius:28px; overflow:hidden; border:4px solid var(--ink); box-shadow:0 20px 40px rgba(20,33,26,.16); }
+.mock .lbl { position:absolute; left:0; right:0; bottom:-74px; text-align:center; font:800 38px var(--body); color:var(--ink); }
+.mock .in { position:absolute; inset:0; padding:36px 34px; }
+.mock .t1 { height:34px; border-radius:17px; width:70%; }
+.mock .t2 { height:18px; border-radius:9px; width:90%; margin-top:22px; }
+.mock .t3 { height:18px; border-radius:9px; width:60%; margin-top:14px; }
+.mock .cardx { height:120px; border-radius:18px; margin-top:34px; }
+.mock .btn { position:absolute; left:34px; right:34px; bottom:36px; height:70px; border-radius:16px; font:800 32px/70px var(--body); text-align:center; transform-origin:50% 100%; }
+#mA { left:170px; background:#FFF1E2; } #mA .t1 { background:#E8833A; } #mA .t2,#mA .t3 { background:#F2C9A5; } #mA .cardx { background:#FFD9B5; } #mA .btn { background:#E8833A; color:#fff; border-radius:40px; }
+#mB { left:710px; background:#fff; } #mB .t1 { background:#1D1D1D; height:26px; } #mB .t2,#mB .t3 { background:#E4E4E4; } #mB .cardx { background:#F4F4F4; border:2px solid #E4E4E4; } #mB .btn { background:#1D1D1D; color:#fff; border-radius:10px; }
+#mC { left:1250px; background:#1E1B4B; } #mC .t1 { background:#FF3EA5; } #mC .t2,#mC .t3 { background:#4C46A8; } #mC .cardx { background:#FFD60A; } #mC .btn { background:#FF3EA5; color:#fff; border-radius:0; }
+.mock.pick { border-color:var(--green); box-shadow:0 0 0 10px rgba(31,94,70,.25); }
+#ptr { left:0; top:0; width:60px; height:60px; }
+#pickok { left:835px; top:270px; background:var(--green); color:#fff; font:800 36px var(--body); padding:12px 28px; border-radius:999px; }
+#s4cap { top:960px; }
+
+/* S5 만들고 저장 */
+#s5h { left:0; right:0; top:90px; text-align:center; font-size:68px; font-weight:900; }
+#s5h span { background:linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 94%, transparent 94%); padding:0 .1em; }
+.win { top:250px; height:620px; background:var(--surface); border:4px solid var(--ink); border-radius:24px; overflow:hidden; box-shadow:0 26px 50px rgba(20,33,26,.18); }
+.win .bar { height:70px; background:#EEF1EC; border-bottom:3px solid var(--line); display:flex; align-items:center; gap:12px; padding:0 24px; font:600 30px var(--mono); color:var(--muted); }
+.win .bar i { width:16px; height:16px; border-radius:50%; background:#C9D2C9; display:inline-block; }
+.win .bar span { margin-left:18px; background:#fff; border-radius:999px; padding:4px 22px; border:2px solid var(--line); }
+#browser { left:110px; width:790px; }
+#browser .body { padding:40px 50px; }
+#browser h5 { font-size:52px; font-weight:900; }
+#browser .lab { font-size:30px; color:var(--muted); margin-top:30px; font-weight:700; }
+#field { margin-top:12px; height:96px; border:4px solid var(--line); border-radius:18px; font:700 40px/88px var(--body); padding:0 26px; }
+#send { margin-top:34px; width:260px; height:90px; border-radius:18px; background:#E8833A; color:#fff; font:900 40px/90px var(--body); text-align:center; }
+#sheet { left:1200px; width:600px; }
+#sheet .bar { background:#1E7A4A; color:#fff; border-color:#1E7A4A; font-family:var(--body); font-weight:800; }
+.grow { display:grid; grid-template-columns:120px 120px 1fr; border-bottom:2px solid var(--line); font-size:28px; font-weight:600; height:74px; align-items:center; }
+.grow span { padding:0 16px; border-right:2px solid var(--line); height:100%; display:flex; align-items:center; white-space:nowrap; overflow:hidden; }
+.grow.h { background:#F2F5F1; font-weight:800; color:var(--muted); }
+.grow.new { background:rgba(244,194,27,.28); }
+#flyrow { left:0; top:0; width:420px; height:74px; background:var(--accent); border-radius:14px; font:800 28px/74px var(--body); text-align:center; box-shadow:0 14px 30px rgba(20,33,26,.25); }
+#via { left:922px; top:470px; width:256px; background:var(--board); color:var(--board-ink); border-radius:20px; padding:16px 10px; text-align:center; font-size:26px; font-weight:700; line-height:1.45; }
+#via b { display:block; font-size:30px; }
+#tick { left:1720px; top:190px; width:120px; height:120px; border-radius:50%; background:var(--green); color:#fff; font:900 80px/120px var(--body); text-align:center; }
+
+/* S6 */
+#s6 .center { position:absolute; left:0; right:0; top:290px; text-align:center; }
+#s6 h2 { font-size:136px; font-weight:900; letter-spacing:-.02em; line-height:1.2; }
+#s6 p { font-size:56px; margin-top:40px; color:var(--muted); font-weight:600; }
+#s6 .brand { margin-top:70px; font:700 38px var(--mono); color:var(--green); letter-spacing:.08em; }
+</style></head>
+<body>
+<div class="tag">수요 AI 에이전트 빌더스 · <b>05</b></div>
+
+<div class="scene" id="s1"><div class="center">
+  <div class="chip" id="s1chip">강의자료 05 · 웹앱 만들기</div>
+  <h1 id="s1t"></h1>
+  <p id="s1sub">설계부터 구글 시트 연결까지</p>
+</div></div>
+
+<div class="scene" id="s2">
+  <div class="abs cap" id="s2cap"><span>간단한 웹은 .html, 복잡한 웹은 Next.js</span></div>
+  <div class="abs card" id="cHtml"><h3><span class="em">📄</span>.html 한 장</h3><div class="sub">타이머 · 소개 페이지 · 계산기</div>
+    <div id="timer"><b>05:00</b><i>시작</i></div></div>
+  <div class="abs card" id="cNext"><h3><span class="em">⚙</span>Next.js 웹앱</h3><div class="sub">전문 웹 프레임워크 · 자바스크립트</div><div id="feats"></div></div>
+</div>
+
+<div class="scene" id="s3">
+  <div class="abs" id="term"><div class="dots"><i></i><i></i><i></i></div><div class="lines" id="termLines"></div></div>
+  <div class="abs" id="doc"><h4><span class="em">📝</span>plan.md</h4><div id="drows"></div></div>
+  <div class="abs" id="docok">✓ 기획서 저장</div>
+  <div class="abs cap" id="s3cap"><span>① /plan으로 기획서부터</span></div>
+</div>
+
+<div class="scene" id="s4">
+  <div class="abs" id="ask"><small>에이전트에게</small><span id="askText"></span></div>
+  <div class="abs mock" id="mA"><div class="in"><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="cardx"></div><div class="btn">시작하기</div></div></div>
+  <div class="abs mock" id="mB"><div class="in"><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="cardx"></div><div class="btn">시작하기</div></div></div>
+  <div class="abs mock" id="mC"><div class="in"><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="cardx"></div><div class="btn">시작하기</div></div></div>
+  <div class="abs" id="labs"></div>
+  <svg class="abs" id="ptr" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.7 L11 13.8 L18 13.8 Z" fill="#14211A" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="abs" id="pickok">✓ B로 결정</div>
+  <div class="abs cap" id="s4cap"><span>② 디자인 시안을 받아 보고, 골라서 고치기</span></div>
+</div>
+
+<div class="scene" id="s5">
+  <div class="abs" id="s5h"><span>③ Next.js로 만들고, 구글 시트에 저장</span></div>
+  <div class="abs win" id="browser"><div class="bar"><i></i><i></i><i></i><span>localhost:3000</span></div>
+    <div class="body"><h5>오늘의 질문 보드</h5><div class="lab">질문을 남겨 주세요</div><div id="field"></div><div id="send">제출</div></div></div>
+  <div class="abs" id="via"><b>🔐 Next.js 서버</b>Apps Script를<br>거쳐 저장</div>
+  <div class="abs win" id="sheet"><div class="bar">📊 구글 시트 · 응답</div><div id="grows"></div></div>
+  <div class="abs" id="flyrow">광합성에 필요한 것은?</div>
+  <div class="abs" id="tick">✓</div>
+</div>
+
+<div class="scene" id="s6"><div class="center">
+  <h2 id="s6t">먼저 설계하고,<br><span class="hl" id="s6hl">내 웹앱 만들기</span></h2>
+  <p id="s6p">오늘, Next.js와 구글 시트로 시작합니다</p>
+  <div class="brand" id="s6b">수요 AI 에이전트 빌더스</div>
+</div></div>
+
+<div id="bar2"></div><div id="bar"></div><div id="fade"></div>
+
+<script>
+const DUR = 40;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, s, d) => clamp((t - s) / d);
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeIO = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = .45) => clamp((t - a) / f) * clamp((b - t) / f);
+const typed = (s, p, cur) => s.slice(0, Math.round(clamp(p) * s.length)) + (cur ? '<span class="cursor"></span>' : '');
+const mv = (el, x, y, s = 1, o = 1, r = 0) => { el.style.opacity = o; el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; };
+const pop = (el, t, s) => { const p = P(t, s, .45); mv(el, 0, 0, p ? back(p) : 0, clamp(p * 3)); };
+
+/* ---------- 만들기 ---------- */
+const TITLE = '나만의 ', TITLE2 = '웹앱 만들기';
+$('s1t').innerHTML = [...TITLE].map(c => `<span class="ch">${c === ' ' ? '&nbsp;' : c}</span>`).join('') + '<span class="hl" id="s1hl">' + [...TITLE2].map(c => `<span class="ch">${c === ' ' ? '&nbsp;' : c}</span>`).join('') + '</span>';
+const s1chars = [...document.querySelectorAll('#s1t .ch')];
+
+const FEATS = [['🤖', 'AI 기능'], ['📊', '데이터베이스'], ['🔐', '로그인'], ['🧩', '라이브러리']];
+$('feats').innerHTML = FEATS.map((f, i) => `<div class="abs feat" id="ft${i}" style="left:${40 + (i % 2) * 330}px;top:${190 + Math.floor(i / 2) * 175}px"><span class="em">${f[0]}</span><b>${f[1]}</b></div>`).join('');
+const FT = [7.0, 7.6, 8.2, 8.8];
+
+const DROWS = [['목적', '수업 질문 보드'], ['쓰는 사람', '우리 반 학생'], ['DB', '구글 시트', '✓'], ['AI', '06에서 추가']];
+$('drows').innerHTML = DROWS.map((r, i) => `<div class="drow" id="dr${i}"><span>${r[0]}</span><span>${r[1]}</span>${r[2] ? `<em>${r[2]}</em>` : ''}</div>`).join('');
+const DT = [15.6, 16.0, 16.4, 16.8];
+
+$('labs').innerHTML = [['A 따뜻한', 170], ['B 미니멀', 710], ['C 대담한', 1250]].map((l, i) => `<div class="abs" id="lb${i}" style="left:${l[1]}px;top:860px;width:500px;text-align:center;font:800 40px var(--body)">${l[0]}</div>`).join('');
+
+const GROWS = [['시간', '이름', '질문', 'h'], ['9:02', '3번', '빛이 없으면?'], ['9:03', '7번', '잎은 왜 초록?'], ['9:05', '12번', '광합성에 필요한 것은?', 'new']];
+$('grows').innerHTML = GROWS.map((r, i) => `<div class="grow ${r[3] || ''}" id="gr${i}"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('');
+
+const ASK2 = ['plan.md를 보고 시안 3개 만들어줘', 'B로 갈게. 버튼은 더 크게 해줘'];
+const FIELD = '광합성에 필요한 것은?';
+
+/* ---------- 장면 ---------- */
+function s1(t) {
+  $('s1').style.opacity = win(t, 0, 4.6, .3);
+  mv($('s1chip'), 0, (1 - easeOut(P(t, .15, .6))) * 40, 1, easeOut(P(t, .15, .6)));
+  s1chars.forEach((c, i) => { const p = easeOut(P(t, .5 + i * .07, .5)); mv(c, 0, (1 - p) * 70, 1, p); });
+  $('s1hl').style.backgroundSize = (easeOut(P(t, 1.5, .8)) * 100) + '% 100%';
+  const p2 = easeOut(P(t, 1.9, .6)); mv($('s1sub'), 0, (1 - p2) * 30, 1, p2);
+  $('s1').style.transform = `translateY(${-(1 - clamp((4.6 - t) / .5)) * 40}px)`;
+}
+function s2(t) {
+  $('s2').style.opacity = win(t, 4.4, 12.4, .45);
+  const ap = easeOut(P(t, 4.7, .6)); mv($('cHtml'), (1 - ap) * -160, 0, 1, ap);
+  const bp = easeOut(P(t, 5.6, .6)); mv($('cNext'), (1 - bp) * 160, 0, 1, bp);
+  const tm = Math.max(0, 300 - Math.floor(Math.max(0, t - 5.2) * 1.6)); $('timer').querySelector('b').textContent = String(Math.floor(tm / 60)).padStart(2, '0') + ':' + String(tm % 60).padStart(2, '0');
+  FEATS.forEach((_, i) => { const p = P(t, FT[i], .45); const el = $('ft' + i); mv(el, 0, 0, p ? back(p) : 0, clamp(p * 3)); el.classList.toggle('on', t > FT[i] && t < FT[i] + .9); });
+  const cp = easeOut(P(t, 9.9, .6)); mv($('s2cap'), 0, (1 - cp) * -30, 1, cp);
+}
+function s3(t) {
+  $('s3').style.opacity = win(t, 12.2, 19.4, .4);
+  const pin = easeOut(P(t, 12.3, .6)); mv($('term'), 0, (1 - pin) * 60, 1, pin);
+  const t1 = P(t, 12.9, .35), t2 = P(t, 13.4, 1.0);
+  let html = `<span class="p">에이전트에게 ›</span>\n<span class="cmdk">${typed('/plan', t1, t1 < 1 && t < 13.4)}</span>\n`;
+  if (t > 13.4) html += typed('웹앱을 하나 만들고 싶어.\n기술 스택: Next.js + 구글 시트', t2, t2 < 1) + '\n';
+  if (t > 14.5) html += `\n<span class="q">? 학생도 쓰나요? 무엇을 저장할까요?</span>\n`;
+  if (t > 16.9) html += `<span class="ok">✓ plan.md 를 저장했어요</span>`;
+  $('termLines').innerHTML = html;
+  const lp = easeOut(P(t, 15.0, .6)); mv($('doc'), (1 - lp) * 200, 0, 1, lp);
+  DROWS.forEach((_, i) => { const p = easeOut(P(t, DT[i], .35)); mv($('dr' + i), (1 - p) * 40, 0, 1, p); });
+  pop($('docok'), t, 16.9);
+  const cp = easeOut(P(t, 17.5, .5)); mv($('s3cap'), 0, (1 - cp) * 30, 1, cp);
+}
+function s4(t) {
+  $('s4').style.opacity = win(t, 19.2, 29.2, .4);
+  const ap = easeOut(P(t, 19.3, .5)); mv($('ask'), 0, (1 - ap) * -40, 1, ap);
+  const k = t < 23.6 ? 0 : 1; const st = [19.6, 23.6][k];
+  const ty = P(t, st, 1.0); $('askText').innerHTML = typed(ASK2[k], ty, ty < 1);
+  const picked = t > 25.0;
+  ['mA', 'mB', 'mC'].forEach((id, i) => {
+    const p = P(t, 21.0 + i * .35, .45); const el = $(id);
+    const dim = picked && i !== 1 ? .35 : 1; const sc = picked && i === 1 ? 1.06 : 1;
+    mv(el, 0, 0, (p ? back(p) : 0) * sc, clamp(p * 3) * dim);
+    el.classList.toggle('pick', picked && i === 1);
+    $('lb' + i).style.opacity = clamp(p * 3) * dim;
+  });
+  // 버튼 크게 (피드백 반영)
+  const g = easeOut(P(t, 26.2, .5)); $('mB').querySelector('.btn').style.transform = `scale(${1 + g * .12}, ${1 + g * .45})`;
+  // 마우스
+  const mp = easeIO(P(t, 24.1, .8)); const x0 = 1500, y0 = 1040, x1 = 990, y1 = 640;
+  const press = P(t, 24.95, .1) * (1 - P(t, 25.1, .12));
+  mv($('ptr'), x0 + (x1 - x0) * mp, y0 + (y1 - y0) * mp, 1 - press * .15, clamp(P(t, 24.0, .3)) * (1 - P(t, 27.0, .3)));
+  pop($('pickok'), t, 25.3);
+  const cp = easeOut(P(t, 27.6, .5)); mv($('s4cap'), 0, (1 - cp) * 30, 1, cp);
+}
+function s5(t) {
+  $('s5').style.opacity = win(t, 29.0, 35.2, .4);
+  const hp = easeOut(P(t, 29.1, .5)); mv($('s5h'), 0, (1 - hp) * -40, 1, hp);
+  const bp = easeOut(P(t, 29.3, .6)); mv($('browser'), (1 - bp) * -120, 0, 1, bp);
+  const sp = easeOut(P(t, 29.6, .6)); mv($('sheet'), (1 - sp) * 120, 0, 1, sp);
+  const ty = P(t, 30.2, 1.0); $('field').innerHTML = typed(FIELD, ty, ty < 1 && t > 30.2);
+  const press = P(t, 31.55, .1) * (1 - P(t, 31.7, .12)); $('send').style.transform = `scale(${1 - press * .08})`;
+  pop($('via'), t, 31.9);
+  // 행이 브라우저에서 시트로 날아감
+  const dp = easeIO(P(t, 31.8, .8)); const sx = 180, sy = 650, ex = 1290, ey = 548;
+  const arc = Math.sin(dp * Math.PI) * -200;
+  mv($('flyrow'), sx + (ex - sx) * dp, sy + (ey - sy) * dp + arc, 1 - dp * .2, P(t, 31.75, .1) * (1 - P(t, 32.55, .12)));
+  GROWS.forEach((_, i) => { const el = $('gr' + i); if (i < 3) { el.style.opacity = sp; } else { const p = easeOut(P(t, 32.5, .35)); mv(el, 0, (1 - p) * 20, 1, p); } });
+  pop($('tick'), t, 33.0);
+}
+function s6(t) {
+  $('s6').style.opacity = win(t, 35.0, 40.4, .4);
+  const p1 = easeOut(P(t, 35.2, .7)); mv($('s6t'), 0, (1 - p1) * 60, 1, p1);
+  $('s6hl').style.backgroundSize = (easeOut(P(t, 36.0, .7)) * 100) + '% 100%';
+  const p2 = easeOut(P(t, 36.3, .6)); mv($('s6p'), 0, (1 - p2) * 30, 1, p2);
+  const p3 = easeOut(P(t, 36.8, .6)); mv($('s6b'), 0, (1 - p3) * 24, 1, p3);
+}
+function render(t) {
+  t = clamp(t, 0, DUR);
+  s1(t); s2(t); s3(t); s4(t); s5(t); s6(t);
+  $('bar').style.width = (t / DUR * 100) + '%';
+  $('fade').style.opacity = clamp((t - 39.5) / .5);
+}
+window.render = render;
+const q = new URLSearchParams(location.search);
+render(q.has('t') ? Number(q.get('t')) : 0);
+</script>
+</body></html>
