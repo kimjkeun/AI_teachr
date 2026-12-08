@@ -160,13 +160,27 @@
         </div>
 
         <div class="sub">
-          <h3><span class="k">1-2</span>작업 폴더 만들고 에이전트 켜기</h3>
-          <div class="cmd"><span class="lbl">PowerShell</span><pre>mkdir C:\projects\05_web -Force; cd C:\projects\05_web; explorer .</pre><button class="copy" type="button">복사</button></div>
+          <h3><span class="k">1-2</span>내 웹 프로젝트 폴더 직접 만들기</h3>
+          <p>이번에는 명령어가 아니라 <b>탐색기에서 직접</b> 폴더를 만듭니다. 폴더 이름은 각자 만들 <b>웹 프로젝트 이름</b>으로 짓습니다.</p>
+          <ol class="plain">
+            <li><kbd>⊞ Win</kbd> + <kbd>E</kbd>로 파일 탐색기를 열고 <code class="i">C:\projects</code> 폴더로 들어갑니다.</li>
+            <li>빈 곳에서 마우스 오른쪽 클릭 → <b>새로 만들기</b> → <b>폴더</b>.</li>
+            <li>이름을 내 웹 프로젝트 이름으로 적고 <kbd>Enter</kbd>. 예: <code class="i">quiz-board</code>, <code class="i">reading-log</code>, <code class="i">class-vote</code></li>
+          </ol>
+          <div class="screen">탐색기 주소창에 이렇게 보이면 성공 (예시)
+<span class="ok">내 PC  ›  로컬 디스크 (C:)  ›  projects  ›  quiz-board</span></div>
+          <div class="tip">01에서 배운 규칙 그대로, 폴더 이름은 <b>영어 소문자, 띄어쓰기 없이</b>(띄어쓰기 대신 <code class="i">-</code>) 만드세요. 한글이나 띄어쓰기가 들어가면 명령어에서 오류가 나기 쉽습니다.</div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="k">1-3</span>그 폴더로 이동해서 에이전트 켜기</h3>
+          <p>아래 명령의 <code class="i">quiz-board</code> 자리를 <b>내 폴더 이름</b>으로 바꿔서 입력합니다. 이 자료에 나오는 <code class="i">quiz-board</code>는 모두 예시이니 내 폴더 이름으로 읽어 주세요.</p>
+          <div class="cmd"><span class="lbl">PowerShell · quiz-board 자리에 내 폴더 이름</span><pre>cd C:\projects\quiz-board</pre><button class="copy" type="button">복사</button></div>
           <div class="cmd"><span class="lbl">PowerShell · 에이전트 켜기</span><pre><span data-t="cmd">claude</span></pre><button class="copy" type="button">복사</button></div>
         </div>
 
         <div class="sub">
-          <h3><span class="k">1-3</span>준비물</h3>
+          <h3><span class="k">1-4</span>준비물</h3>
           <ul class="plain">
             <li><b>내가 만들 웹앱 한 문장</b>: 설문에 적은 내용입니다. <a href="https://web-project-idea.vercel.app/board" target="_blank" rel="noopener">결과판</a>에서 다시 볼 수 있습니다.</li>
             <li><b>개인 구글 계정(Gmail)</b>: 6단계에서 구글 시트를 DB로 씁니다. 학교 계정은 공개 배포가 막혀 있을 수 있습니다.</li>
@@ -256,9 +270,6 @@
           <h3><span class="k">3-3</span>방법 3 · getdesign.md로</h3>
           <p><a href="https://getdesign.md" target="_blank" rel="noopener"><b>getdesign.md</b></a>는 유명 웹사이트의 디자인(색, 글꼴, 여백, 버튼 모양)을 글로 정리한 <code class="i">DESIGN.md</code> 파일 모음입니다. 디자인 규칙이 이미 정리되어 있어서, 에이전트가 그 스타일을 일정하게 따라 만듭니다.</p>
           <div class="cmd prompt"><span class="lbl">에이전트에게</span><pre>getdesign.md에서 내 웹앱과 어울리는 DESIGN.md를 골라 이 폴더에 받고, 그 스타일로 시안을 만들어줘.</pre><button class="copy" type="button">복사</button></div>
-          <p>직접 고르고 싶다면 사이트에서 마음에 드는 스타일을 찾아 이름을 알려 주거나, PowerShell에서 받을 수도 있습니다.</p>
-          <div class="cmd"><span class="lbl">PowerShell · 작업 폴더에서</span><pre>npx getdesign list</pre><button class="copy" type="button">복사</button></div>
-          <div class="cmd"><span class="lbl">PowerShell · 고른 스타일 받기</span><pre>npx getdesign add 스타일이름</pre><button class="copy" type="button">복사</button></div>
           <div class="tip"><b>스타일만 참고합니다.</b> 브랜드의 로고나 이름은 쓰지 않습니다. 받은 <code class="i">DESIGN.md</code>는 Next.js로 만들 때도 같은 기준으로 씁니다.</div>
         </div>
 
@@ -315,7 +326,7 @@
         <div class="sub">
           <h3><span class="k">5-2</span>내 PC에서 띄워 보기</h3>
           <p>PowerShell 창을 <b>하나 더</b> 열어서 실행합니다. 에이전트 창은 그대로 둡니다.</p>
-          <div class="cmd"><span class="lbl">새 PowerShell 창</span><pre>cd C:\projects\05_web\web; npm run dev</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd"><span class="lbl">새 PowerShell 창 · quiz-board 자리에 내 폴더 이름</span><pre>cd C:\projects\quiz-board\web; npm run dev</pre><button class="copy" type="button">복사</button></div>
           <p>브라우저에서 <a href="http://localhost:3000" target="_blank" rel="noopener"><code class="i">http://localhost:3000</code></a>을 엽니다. 이 창은 <b>끝나지 않고 계속 돌아가는 것이 정상</b>입니다. 끌 때는 그 창에서 <code class="i">Ctrl+C</code>.</p>
           <div class="tip"><b>localhost = 내 PC 안에서만 열리는 주소.</b> 나만 볼 수 있고, PC를 끄면 사라집니다. 다른 사람도 들어올 수 있게 인터넷 주소를 받는 일(배포)은 06에서 합니다.</div>
         </div>
@@ -404,9 +415,9 @@
         <div class="sub">
           <h3><span class="k">7-2</span>다음 시간까지, 그리고 이어 하기</h3>
           <ul class="plain">
-            <li><b>이어서 만들어도 좋습니다.</b> <code class="i">C:\projects\05_web</code>에서 에이전트를 이어서 켜면 됩니다: <code class="i" data-t="cont">claude -c</code></li>
+            <li><b>이어서 만들어도 좋습니다.</b> <b>내 프로젝트 폴더</b>(<code class="i">C:\projects\quiz-board</code> 자리)에서 에이전트를 이어서 켜면 됩니다: <code class="i" data-t="cont">claude -c</code></li>
             <li><b>새 대화로 시작해도</b> "plan.md를 읽고 이어서 작업하자"라고 하면 됩니다.</li>
-            <li><b>백업</b>: <code class="i">05_web</code> 폴더를 USB나 클라우드 드라이브에 복사해 두세요. 학교 PC는 초기화될 수 있습니다.</li>
+            <li><b>백업</b>: <b>내 프로젝트 폴더</b>를 USB나 클라우드 드라이브에 복사해 두세요. 학교 PC는 초기화될 수 있습니다.</li>
           </ul>
           <div class="tip"><b>06 예고 (약 2시간 30분)</b>: ① AI 기능 붙이기(API 키를 .env에 숨기기) ② 배포해서 인터넷 주소 받기 ③ 각자 마무리 ④ 쇼케이스. 기획서에 "06에서 추가"라고 적어 둔 AI 기능을 그때 붙입니다.</div>
           <p>오른쪽 아래 <b>💬 채팅</b>에 오늘 만든 웹앱을 한 줄로 남겨 주세요. 막힌 점을 적어도 좋습니다.</p>
@@ -425,7 +436,7 @@
             <tr><td>계획 모드</td><td data-t="plan">Shift+Tab</td></tr>
             <tr><td>자동 모드</td><td data-t="auto">Shift+Tab</td></tr>
             <tr><td>사진 붙여 넣기</td><td data-t="paste">Alt+V</td></tr>
-            <tr><td>개발 서버 켜기 (새 PowerShell 창)</td><td>cd C:\projects\05_web\web; npm run dev</td></tr>
+            <tr><td>개발 서버 켜기 (새 PowerShell 창)</td><td>cd C:\projects\quiz-board\web; npm run dev<br><small>quiz-board 자리에 내 폴더 이름</small></td></tr>
             <tr><td>개발 서버 끄기</td><td>그 창에서 Ctrl+C</td></tr>
             <tr><td>내 PC에서 열기</td><td>http://localhost:3000</td></tr>
             <tr><td>에이전트 이어서 켜기</td><td data-t="cont">claude -c</td></tr>

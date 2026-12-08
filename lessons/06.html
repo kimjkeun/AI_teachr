@@ -53,8 +53,8 @@
           <h3><span class="k">1-0</span>지난 시간 이어서 켜기</h3>
           <p>먼저 내가 쓰는 도구를 고르세요. 이 페이지의 명령이 그 도구에 맞게 바뀝니다.</p>
           <div class="tabs pick" role="tablist" id="pick"></div>
-          <div class="cmd"><span class="lbl">PowerShell · 에이전트</span><pre>cd C:\projects\05_web; <span data-t="cont">claude -c</span></pre><button class="copy" type="button">복사</button></div>
-          <div class="cmd"><span class="lbl">새 PowerShell 창 · 개발 서버</span><pre>cd C:\projects\05_web\web; npm run dev</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd"><span class="lbl">PowerShell · 에이전트 (quiz-board 자리에 내 폴더 이름)</span><pre>cd C:\projects\quiz-board; <span data-t="cont">claude -c</span></pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd"><span class="lbl">새 PowerShell 창 · 개발 서버</span><pre>cd C:\projects\quiz-board\web; npm run dev</pre><button class="copy" type="button">복사</button></div>
           <p>새 대화로 시작했다면 먼저 "plan.md를 읽고 지금까지 만든 것을 요약해줘"라고 말합니다.</p>
         </div>
 
@@ -86,7 +86,7 @@
         <div class="sub">
           <h3><span class="k">1-3</span>.env.local에 키 넣기 (내 손으로)</h3>
           <p>키는 에이전트에게 보내지 말고 <b>내가 직접</b> 파일에 넣습니다. 메모장으로 엽니다.</p>
-          <div class="cmd"><span class="lbl">PowerShell</span><pre>cd C:\projects\05_web\web; notepad .env.local</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd"><span class="lbl">PowerShell</span><pre>cd C:\projects\quiz-board\web; notepad .env.local</pre><button class="copy" type="button">복사</button></div>
           <p>파일이 없다고 하면 "예"를 눌러 새로 만듭니다. 6단계에서 넣은 <code class="i">APPS_SCRIPT_URL</code> 줄 아래에 한 줄을 더하고 저장합니다.</p>
           <div class="cmd"><span class="lbl">.env.local</span><pre>GEMINI_API_KEY=여기에_복사한_키_붙여넣기</pre><button class="copy" type="button">복사</button></div>
           <p><code class="i">.env.local</code>은 Next.js가 처음부터 GitHub나 배포에 올리지 않도록 정해 둔 비밀 파일입니다. 바꾼 뒤에는 <b>개발 서버를 껐다 켭니다.</b></p>
@@ -148,13 +148,13 @@
             </div>
           </div>
           <p><b>Vercel</b>은 Next.js를 만든 회사가 운영하는 배포 서비스입니다. 개인·비상업 용도는 <b>무료(Hobby 플랜)</b>로 쓸 수 있습니다.</p>
-          <div class="tip"><b>원본은 언제나 내 PC입니다.</b> Vercel에 올라가는 것은 배포용 복사본이라 백업이 아닙니다. 고칠 때는 내 PC의 <code class="i">05_web</code>에서 고치고 다시 배포합니다.</div>
+          <div class="tip"><b>원본은 언제나 내 PC입니다.</b> Vercel에 올라가는 것은 배포용 복사본이라 백업이 아닙니다. 고칠 때는 내 PC의 <b>내 프로젝트 폴더</b>에서 고치고 다시 배포합니다.</div>
         </div>
 
         <div class="sub">
           <h3><span class="k">2-2</span>로그인은 내가 직접</h3>
           <p>에이전트 창이 아닌 <b>PowerShell</b>에서 실행합니다. 브라우저가 열리면 이메일, GitHub, Google 중 편한 방법으로 가입하고 로그인합니다.</p>
-          <div class="cmd"><span class="lbl">PowerShell · web 폴더에서</span><pre>cd C:\projects\05_web\web; npx vercel login</pre><button class="copy" type="button">복사</button></div>
+          <div class="cmd"><span class="lbl">PowerShell · web 폴더에서</span><pre>cd C:\projects\quiz-board\web; npx vercel login</pre><button class="copy" type="button">복사</button></div>
         </div>
 
         <div class="sub">
@@ -255,7 +255,7 @@
         <div class="sub">
           <h3><span class="k">4-3</span>연수가 끝난 뒤에도</h3>
           <ul class="plain">
-            <li><b>계속 고치기</b>: <code class="i">05_web</code>에서 에이전트를 켜고 고친 뒤 <code class="i">npx vercel --prod</code>.</li>
+            <li><b>계속 고치기</b>: <b>내 프로젝트 폴더</b>에서 에이전트를 켜고 고친 뒤 <code class="i">npx vercel --prod</code>.</li>
             <li><b>비용</b>: Vercel Hobby와 Gemini 무료 등급은 개인 연습과 수업에 충분합니다. 사용자가 많아지면 한도를 확인하세요.</li>
             <li><b>키가 새었다면</b>: AI Studio에서 그 키를 지우고 새로 만든 뒤, <code class="i">.env.local</code>과 Vercel 환경 변수를 바꾸고 다시 배포합니다.</li>
             <li><b>새 웹앱을 만들 때도</b> 순서는 같습니다: 기획서(plan.md) → 디자인 시안 → Next.js로 만들기 → DB · AI 연결 → 배포.</li>
@@ -272,7 +272,7 @@
           <thead><tr><th>하고 싶은 일</th><th>명령</th></tr></thead>
           <tbody>
             <tr><td>에이전트 이어서 켜기</td><td data-t="cont">claude -c</td></tr>
-            <tr><td>개발 서버 켜기 (새 PowerShell 창)</td><td>cd C:\projects\05_web\web; npm run dev</td></tr>
+            <tr><td>개발 서버 켜기 (새 PowerShell 창)</td><td>cd C:\projects\quiz-board\web; npm run dev<br><small>quiz-board 자리에 내 폴더 이름</small></td></tr>
             <tr><td>비밀 파일 열기</td><td>notepad .env.local</td></tr>
             <tr><td>Vercel 로그인</td><td>npx vercel login</td></tr>
             <tr><td>첫 배포</td><td>npx vercel</td></tr>
