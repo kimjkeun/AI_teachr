@@ -106,52 +106,47 @@
         <div class="sub">
           <h3><span class="k">0-3</span>한눈에 보는 웹앱 지도</h3>
           <p>05·06에서 만들 웹앱은 <b>세 곳</b>에 걸쳐 있습니다. 지금 다 외울 필요는 없고, 만들다가 "지금 어디를 하고 있지?" 싶을 때 이 지도로 돌아오세요.</p>
-          <div class="arch" role="img" aria-label="웹앱 지도. 1번 내 컴퓨터: 프로젝트 폴더에서 파일을 만들고 localhost로 미리 봅니다. 비밀 키는 .env.local에 둡니다. 배포하면 2번 인터넷의 Vercel에 올라가 누구나 휴대폰으로 들어오는 주소가 생깁니다. 서버는 3번 바깥 서비스와 연결됩니다. AI, 날씨, 공공 데이터 같은 바깥 서비스는 API 키로, 구글 시트 DB는 Apps Script를 거쳐 부릅니다.">
-            <div class="arch-zone">
-              <div class="arch-tag"><span>1</span>내 컴퓨터 · 로컬</div>
-              <div class="arch-item"><span class="ico">📁</span><div><b>내 프로젝트 폴더</b><small>에이전트가 코드 파일을 만드는 곳. <b>원본</b>은 늘 여기</small></div></div>
-              <div class="arch-item"><span class="ico">🏠</span><div><b>localhost:3000</b><small>만들면서 미리 보기. 나만 보임</small></div></div>
-              <div class="arch-item key"><span class="ico">🔑</span><div><b>.env.local</b><small>비밀 키·시트 주소를 두는 파일. 인터넷에 올리지 않음</small></div></div>
-              <div class="arch-when">05 1~5단계</div>
-            </div>
-            <div class="arch-link"><b>배포</b><span class="arr" aria-hidden="true">→</span><small>복사본을 올림</small></div>
-            <div class="arch-zone">
-              <div class="arch-tag"><span>2</span>인터넷 · Vercel</div>
-              <div class="arch-item"><span class="ico">🌐</span><div><b>내앱<wbr>.vercel.app</b><small>24시간 열린 내 웹 주소</small></div></div>
-              <div class="arch-item"><span class="ico">📱</span><div><b>누구나 접속</b><small>학생·동료가 휴대폰으로 들어옴</small></div></div>
-              <div class="arch-item key"><span class="ico">🔑</span><div><b>환경 변수</b><small>.env.local의 값을 Vercel에 따로 넣음</small></div></div>
-              <div class="arch-when">06 2단계</div>
-            </div>
-            <div class="arch-ext">
-              <div class="arch-pair">
-                <div class="arch-link"><b>API 키로</b><span class="arr" aria-hidden="true">→</span></div>
-                <div class="arch-zone">
-                  <div class="arch-tag"><span>3</span>바깥 서비스 · API</div>
+          <div class="arch" role="img" aria-label="웹앱 지도. 위쪽 3번 바깥 서비스에는 AI, 날씨, 공공 데이터, 지도 같은 API와 구글 시트 DB가 있습니다. 아래쪽 1번 내 컴퓨터와 2번 인터넷 Vercel은 둘 다 바깥 서비스를 부를 수 있고, 이때 쓰는 키는 각각 .env.local과 환경 변수에 둡니다. 1번에서 만든 웹앱을 배포하면 2번에 올라가 누구나 휴대폰으로 들어오는 주소가 생깁니다.">
+            <div class="arch-zone ext">
+              <div class="arch-tag"><span>3</span>바깥 서비스 · 빌려 쓰는 기능과 데이터</div>
+              <div class="arch-ext">
+                <div class="arch-group">
+                  <div class="arch-glabel">API · <b>API 키</b>로 부르기</div>
                   <div class="arch-grid">
                     <div class="arch-item"><span class="ico">🤖</span><div><b>AI</b><small>글 다듬기, 피드백</small></div></div>
                     <div class="arch-item"><span class="ico">🌦</span><div><b>날씨</b><small>오늘 실외 체육 가능?</small></div></div>
                     <div class="arch-item"><span class="ico">🏫</span><div><b>공공 데이터</b><small>나이스 급식·학사일정, 미세먼지</small></div></div>
                     <div class="arch-item"><span class="ico">🗺</span><div><b>지도·번역 등</b><small>필요한 기능 빌려 쓰기</small></div></div>
                   </div>
-                  <div class="arch-when">AI는 06 1단계</div>
                 </div>
-              </div>
-              <div class="arch-pair">
-                <div class="arch-link"><b>Apps Script로</b><span class="arr" aria-hidden="true">→</span></div>
-                <div class="arch-zone">
-                  <div class="arch-tag"><span>3</span>바깥 서비스 · DB</div>
-                  <div class="arch-item"><span class="ico">📊</span><div><b>구글 시트</b><small>데이터 저장소(DB). 표로 바로 보임</small></div></div>
-                  <div class="arch-when">05 6단계</div>
+                <div class="arch-group">
+                  <div class="arch-glabel">DB · <b>Apps Script</b>로 부르기</div>
+                  <div class="arch-item"><span class="ico">📊</span><div><b>구글 시트</b><small>데이터 저장소. 표로 바로 보임</small></div></div>
                 </div>
               </div>
             </div>
+            <div class="arch-up a1"><span class="arr" aria-hidden="true">⇅</span><b>만드는 중에도 연결</b><small>🔑 .env.local의 키로</small></div>
+            <div class="arch-up a2"><span class="arr" aria-hidden="true">⇅</span><b>배포한 뒤에도 연결</b><small>🔑 환경 변수의 키로</small></div>
+            <div class="arch-zone z1">
+              <div class="arch-tag"><span>1</span>내 컴퓨터 · 로컬</div>
+              <div class="arch-item"><span class="ico">📁</span><div><b>내 프로젝트 폴더</b><small>에이전트가 코드 파일을 만드는 곳. <b>원본</b>은 늘 여기</small></div></div>
+              <div class="arch-item"><span class="ico">🏠</span><div><b>localhost:3000</b><small>만들면서 미리 보기. 나만 보임</small></div></div>
+              <div class="arch-item key"><span class="ico">🔑</span><div><b>.env.local</b><small>비밀 키·시트 주소를 두는 파일. 인터넷에 올리지 않음</small></div></div>
+            </div>
+            <div class="arch-link deploy"><b>배포</b><span class="arr" aria-hidden="true">→</span><small>복사본을 올림</small></div>
+            <div class="arch-zone z2">
+              <div class="arch-tag"><span>2</span>인터넷 · Vercel</div>
+              <div class="arch-item"><span class="ico">🌐</span><div><b>내앱<wbr>.vercel.app</b><small>24시간 열린 내 웹 주소</small></div></div>
+              <div class="arch-item"><span class="ico">📱</span><div><b>누구나 접속</b><small>학생·동료가 휴대폰으로 들어옴</small></div></div>
+              <div class="arch-item key"><span class="ico">🔑</span><div><b>환경 변수</b><small>.env.local의 값을 Vercel에 따로 넣음</small></div></div>
+            </div>
           </div>
           <ul class="plain">
-            <li><b>1 → 2 배포</b>: 내 컴퓨터에서 만든 파일을 인터넷 서버에 올려 <b>주소</b>를 받습니다. 고칠 때는 늘 내 컴퓨터에서 고치고 다시 배포합니다.</li>
-            <li><b>2 → 3 API</b>: 내 웹앱이 모든 기능을 직접 만들 필요는 없습니다. AI, 날씨, 급식 같은 기능은 <b>바깥 서비스에서 빌려 씁니다.</b> 빌려 쓰는 창구가 <b>API</b>이고, <b>API 키</b>는 그 창구의 <b>출입증</b>입니다. 서비스마다 키를 따로 받고(공공데이터포털, 나이스 교육정보 개방 포털 등), 내 이름으로 사용량이나 요금이 쌓이니 서버에만 숨깁니다.</li>
-            <li><b>2 → 3 DB</b>: 입력한 내용이 <b>구글 시트</b>에 쌓여, 새로고침해도 남고 여러 사람이 같은 데이터를 봅니다.</li>
+            <li><b>① 내 컴퓨터에서 만들고 확인</b>: 에이전트가 내 폴더에 파일을 만들고, <code class="i">localhost</code>로 나만 미리 봅니다. 이때도 AI, 날씨, 구글 시트를 <b>진짜로 불러 시험</b>할 수 있습니다. 키는 <code class="i">.env.local</code>에 둡니다. (05)</li>
+            <li><b>① → ② 배포</b>: 다 되면 인터넷 서버에 올려 <b>주소</b>를 받습니다. 배포한 웹앱도 <b>같은 바깥 서비스</b>를 부르므로, 키를 Vercel의 <b>환경 변수</b>에 한 번 더 넣어 줍니다. 고칠 때는 늘 내 컴퓨터에서 고치고 다시 배포합니다. (06)</li>
+            <li><b>③ 바깥 서비스</b>: 모든 기능을 직접 만들 필요는 없습니다. AI, 날씨, 급식 같은 기능은 <b>빌려 씁니다.</b> 빌려 쓰는 창구가 <b>API</b>이고, <b>API 키</b>는 그 창구의 <b>출입증</b>입니다. 서비스마다 키를 따로 받고(공공데이터포털, 나이스 교육정보 개방 포털 등), 내 이름으로 사용량이나 요금이 쌓입니다. 데이터를 쌓아 두는 <b>구글 시트 DB</b>도 ①과 ②가 <b>같은 시트</b>를 씁니다.</li>
           </ul>
-          <div class="tip"><b>🔑 표시가 핵심입니다.</b> 화면(브라우저)은 누구나 열어 볼 수 있지만, 서버는 보이지 않습니다. 그래서 키와 시트 주소는 <b>서버 쪽</b>(.env.local, Vercel 환경 변수)에만 둡니다. 만드는 동안에는 내 컴퓨터(localhost)가 서버 역할을 해서, 1에서도 AI와 시트를 똑같이 부를 수 있습니다.</div>
+          <div class="tip"><b>🔑 표시가 핵심입니다.</b> 키는 ①에서는 <code class="i">.env.local</code>, ②에서는 <b>환경 변수</b>, 이렇게 <b>서버 쪽</b>에만 둡니다. 화면(브라우저)은 누구나 열어 볼 수 있어서, 화면 코드에 키를 넣으면 남이 가져갈 수 있습니다.</div>
         </div>
 
         <div class="sub">
