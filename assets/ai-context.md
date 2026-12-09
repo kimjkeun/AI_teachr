@@ -465,16 +465,28 @@
     답: Claude 앱과 Claude Code는 같은 계정이면 연결을 공유합니다. 브라우저의 claude.ai에서 구글을 연결해 두면, Claude Code를 다시 켰을 때 목록(/mcp)에 나타납니다.
     ※ 알아 둘 점: ① claude.ai 구독(Pro 이상 등)으로 로그인한 Claude Code에서만 보입니다. ② 이 방식의 연결은 에이전트가 만든 파일 위주로 고칠 수 있고, 내가 전부터 갖고 있던 시트는 읽기만 되고 쓰기는 거부될 수 있습니다. 거부되면 "읽어서 정리해줘"까지만 쓰세요.
     답: 구글이 알려 주는 직접 연결(커스텀 커넥터) 방법도 있습니다. 서버 주소는 https://sheetsmcp.googleapis.com/mcp/v1이고, 방법 2의 클라이언트 ID와 시크릿을 고급 설정에 넣습니다. 이때 리디렉션 주소는 https://claude.ai/api/mcp/auth_callback입니다.
-- 질문: 방법 2 · Gemini(agy)·ChatGPT(Codex)를 쓰는 선생님: 구글 클라우드에서 출입증(JSON) 만들기
-    답: 구글이 정한 방법입니다. 한 번만 하면 되지만 화면이 많아서 강사 시연을 보며 따라 하기를 권합니다. 만드는 것은 클라이언트 ID와 보안 비밀이 든 JSON 파일입니다.
-    ※ "API 키"가 아닙니다. 구글 콘솔에는 API 키도 있지만, API 키로는 공개된 시트만 읽을 수 있고 내 시트에는 들어가지 못합니다. 내 시트를 다루려면 OAuth 클라이언트(내 이름으로 로그인하는 출입증)가 필요합니다. 서비스 계정 키(JSON)는 이 공식 서버와 쓰는 방법이 안내되어 있지 않아 다루지 않습니다.
-    답: 설정 파일 ~/.gemini/config/mcp_config.json(없으면 만들기)에 아래를 넣고 두 값을 바꿉니다.
+- 질문: 방법 2 · Gemini(agy)·ChatGPT(Codex): 구글 콘솔에서 JSON 키 받고, 에이전트에게 연결 부탁하기
+    답: 순서는 두 가지입니다. ① 구글 콘솔에서 JSON 키 파일을 받고, ② 그 파일로 연결 설정을 에이전트에게 부탁합니다. 어려운 곳은 ①이라서 화면 순서대로 자세히 적었습니다. 한 번만 하면 됩니다.
+    ※ "API 키"가 아닙니다. 구글 콘솔에는 API 키도 있지만, API 키로는 공개된 시트만 읽을 수 있고 내 시트에는 들어가지 못합니다. 내 시트를 다루려면 OAuth 클라이언트(내 이름으로 로그인하는 출입증)가 필요하고, 이것을 JSON 파일로 받습니다.
+    답: 콘솔(console.cloud.google.com)은 영어 화면일 수 있습니다. 괄호 안의 영어 이름으로 찾으세요. 이 과정에서 카드 등록은 필요 없습니다. 카드를 요구하는 화면이 나오면 멈추고 강사에게 물어보세요.
+- 1프로젝트 만들기
+- 2API 켜기: 구글 시트 · 구글 드라이브
+    답: API를 켜 주어야 에이전트가 시트와 드라이브를 부를 수 있습니다. 아래 세 개를 모두 켭니다.
+    답: 확인: API 및 서비스 → 사용 설정된 API(Enabled APIs & services)에 세 개가 모두 있으면 됩니다.
+- 3동의 화면 만들기 (구글 로그인 때 보이는 안내문)
+    답: 내 시트에 접근하는 앱이 누구인지, 무엇을 하려는지를 구글에 알리는 단계입니다. 왼쪽 메뉴 API 및 서비스 → OAuth 동의 화면(또는 Google Auth Platform)으로 들어갑니다.
+    · 입력: https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets.readonly https://www.googleapis.com/auth/spreadsheets
+- 4클라이언트 만들고 JSON 받기
+    ※ JSON 안에는 이런 글자가 있습니다: "client_id"(클라이언트 ID)와 "client_secret"(보안 비밀). 내 시트에 들어가는 출입증이니 남에게 보내거나 GitHub에 올리지 마세요.
+- 질문: JSON을 놓쳤거나 잘 안 될 때
+    · 에이전트에게 말하기: 구글 시트 공식 MCP를 연결해줘. 주소는 https://sheetsmcp.googleapis.com/mcp/v1 이야. 이 폴더의 client_secret 으로 시작하는 json 파일에 있는 클라이언트 ID와 보안 비밀로 OAuth 로그인하도록 설정해줘. 설정이 끝나면 이 폴더의 json 파일은 지워줘.
+    ※ 이 JSON은 에이전트가 읽습니다. 그래서 연습용으로 새로 만든 클라이언트를 쓰고, 연습이 끝나면 콘솔 Google Auth Platform → 클라이언트에서 그 클라이언트를 삭제하세요. 다운로드 폴더의 원본 JSON도 지웁니다. 학교 업무용 구글 프로젝트나 평소 쓰는 클라이언트의 파일은 넣지 않습니다.
+- 질문: 로그인에서 막힐 때
+- 질문: 직접 설정하기 (에이전트 없이)
+    답: Gemini(agy): 설정 파일 ~/.gemini/config/mcp_config.json(없으면 만들기)에 아래를 넣고, JSON 파일에서 복사한 두 값으로 바꿉니다.
     · 입력: { "mcpServers": { "sheets": { "serverUrl": "https://sheetsmcp.googleapis.com/mcp/v1", "oauth": { "clientId": "여기에 client_id 값", "clientSecret": "여기에 client_secret 값" } } } }
-    답: PowerShell에서 agy를 켜고 /mcp → sheets → Authenticate를 고릅니다. 브라우저에서 구글 로그인과 허용을 마치면 인증 코드가 나옵니다. 터미널에 붙여 넣고 Enter를 누릅니다.
-    답: PowerShell에서 비밀은 환경 변수로 넘기면 명령 기록에 남지 않습니다. 두 값을 바꿔서 한 줄씩 입력합니다.
+    답: ChatGPT(Codex): PowerShell에 한 줄씩 입력합니다. 비밀은 환경 변수로 넘기면 명령 기록에 남지 않습니다.
     · 입력: $env:MCP_CLIENT_SECRET = "여기에 client_secret 값" codex mcp add sheets --url https://sheetsmcp.googleapis.com/mcp/v1 --oauth-client-id "여기에 client_id 값" --oauth-client-secret "$env:MCP_CLIENT_SECRET" codex mcp login sheets
-    답: 비밀은 Codex 설정 파일(~/.codex/config.toml)에 저장됩니다. 이 파일도 남에게 보이지 않게 두세요.
-    답: 로그인 창에 redirect_uri_mismatch(리디렉션 주소 불일치) 오류가 뜨면, 오류 화면이나 주소창에 보이는 redirect_uri 값을 복사해 구글 콘솔 클라이언트의 승인된 리디렉션 URI에 추가하고 저장한 뒤 codex mcp login sheets를 다시 실행합니다. 저장이 반영되는 데 몇 분 걸릴 수 있습니다.
     ※ 안내해 둘 점: 구글이 직접 설명하는 조합은 Antigravity와 Claude입니다. Codex는 같은 방식으로 연결을 시도하는 방법이라 수업 전에 먼저 시연해 보고 진행하세요. Grok은 이 자료에서 다루지 않습니다.
 - ＋4써 보기
     · 에이전트에게 말하기: 이 구글 시트를 읽고 국어, 수학 평균을 알려줘. 주소는 (여기에 시트 주소 붙이기) 야.
