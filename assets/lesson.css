@@ -483,3 +483,29 @@ details.alt > p, details.alt > .cmd { margin: 0 16px 14px; }
 .words { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
 .words li { font-size: 13.5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); }
 main li code.i, main p code.i { overflow-wrap: anywhere; }
+
+/* 05 · 웹앱 지도: 내 컴퓨터 → 인터넷 → 바깥 서비스 */
+.arch { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1.7fr); gap: 10px; align-items: stretch; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--surface); padding: 16px; margin: 12px 0; }
+.arch-zone { border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.arch-tag { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--green); }
+.arch-tag span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--board); color: var(--board-ink); font: 700 12px var(--mono); flex: none; }
+.arch-item { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.arch-item .ico { font-size: 22px; line-height: 1.1; flex: none; }
+.arch-item > div > b { display: block; font-size: 14.5px; overflow-wrap: break-word; }
+.arch-item small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.arch-item.key { border: 1.5px dashed var(--warn-line); background: var(--warn-bg); }
+.arch-when { justify-self: start; font: 600 11.5px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.arch-link { display: grid; justify-items: center; align-content: center; gap: 2px; padding: 0 2px; text-align: center; }
+.arch-link b { font-size: 13px; color: var(--green); white-space: nowrap; }
+.arch-link .arr { font-size: 26px; line-height: 1; color: var(--ink); }
+.arch-link small { font-size: 11.5px; color: var(--muted); }
+.arch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.arch-grid .arch-item { flex-direction: column; gap: 4px; }
+.arch-ext { display: grid; gap: 10px; min-width: 0; }
+.arch-pair { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; align-items: stretch; }
+@media (max-width: 1100px) {
+  .arch { grid-template-columns: minmax(0, 1fr); }
+  .arch-link { grid-auto-flow: column; justify-content: center; gap: 8px; padding: 2px 0; }
+  .arch-link .arr { transform: rotate(90deg); }
+  .arch-pair { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
